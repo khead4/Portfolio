@@ -227,6 +227,8 @@
       .top-nav{top:12px;margin-left:0;font-size:8px}
     }
   </style>
+  <link rel="stylesheet" href="portfolio-accessibility.css">
+  <style>/* Page-specific cascade: later and more specific than the shared base. */ .portfolio-evidence a { font-weight: 500; } .portfolio-evidence figcaption strong { color: #d4b078; }</style>
 </head>
 <body>
 
@@ -286,16 +288,16 @@
 <nav class="top-nav" id="topNav">
   <a class="tn-btn active" href="#top" data-target="top">Home</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="#projects" data-target="projects">Projects</a>
+  <a class="tn-btn" href="All_Projects.html">Projects</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="#disciplines" data-target="disciplines">Approach</a>
+  <a class="tn-btn" href="design.html">Approach</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="#about" data-target="about">About</a>
+  <a class="tn-btn" href="about.html">About</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="All Projects.html">All Projects &#8599;</a>
+  <a class="tn-btn" href="All_Projects.html">All Projects &#8599;</a>
 </nav>
 
-<div class="main" id="top">
+<main class="main" id="top">
 
   <!-- HERO -->
   <section class="hero">
@@ -620,15 +622,26 @@
     </div>
   </section>
 
+<section class="portfolio-evidence section" id="visual-evidence"><div class="wrap">
+<h2>Selected visual work</h2><p>Research and interface artifacts from the Botanic Elixir case study.</p>
+<div class="portfolio-gallery"><figure><img src="botanic_business_plan_third_place_breakdown.png" alt="Concept board examining the components of a third place." loading="lazy"><figcaption><strong>Figure 1. Third-place breakdown</strong><br>Portfolio concept board. Image development: Adobe Firefly (as reported by the portfolio author).</figcaption></figure><figure><img src="botanic_business_plan_concept_need.png" alt="Concept board outlining the need for an adaptive third place." loading="lazy"><figcaption><strong>Figure 2. Adaptive third-place opportunity</strong><br>Portfolio concept board. Image development: Adobe Firefly (as reported by the portfolio author).</figcaption></figure><figure><img src="botanic_business_plan_research_insight_model.png" alt="Visual board organizing research insights into a model." loading="lazy"><figcaption><strong>Figure 3. Research insight model</strong><br>Portfolio concept board. Image development: Adobe Firefly (as reported by the portfolio author).</figcaption></figure><figure><img src="images/Elixir_Page_Snippet.png" alt="Interface screenshot showing navigation, hero hierarchy and content modules." loading="lazy"><figcaption><strong>Figure 4. Botanic Elixir interface</strong><br>Portfolio interface screenshot; see the live project for context.</figcaption></figure></div>
+<p style="margin-top:20px"><a href="image-credits.html">Image credits and references</a></p>
+<h2 style="margin-top:40px">Project directory</h2>
+<table><caption>Selected projects and their published prototypes</caption><thead><tr><th scope="col">Project</th><th scope="col">Case study</th><th scope="col">External prototype (opens in a new tab)</th></tr></thead><tbody>
+<tr><th scope="row">Botanic Elixir</th><td><a href="botanic-elixir.html">Case study</a></td><td><a href="https://botanic-elixir.vercel.app/learn-more.html" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr>
+<tr><th scope="row">Hydrogen Field Guide</th><td><a href="hydrogen-field-guide.html">Case study</a></td><td><a href="https://hydrogen-fuel-cells.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr>
+<tr><th scope="row">Macomb Flood Response</th><td><a href="macomb-flood.html">Case study</a></td><td><a href="https://flood-ivory.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr></tbody></table>
+<details><summary>How to explore the portfolio</summary><p>Choose a case study to read about the research, design decisions and implementation, or open its published prototype in a new tab.</p></details>
+</div></section>
   <footer>
     <div class="wrap foot">
       <div>Head&#174; &mdash; Kaitlyn Head</div>
       <div>Research-grounded &middot; Human-centered &middot; Built to ship</div>
-      <p style="color:var(--dim)">All images were developed using Adobe Firefly.</p>
+      <p style="color:var(--dim)">Images developed using Adobe Firefly are identified in the <a href="image-credits.html">image credits</a>.</p>
     </div>
   </footer>
 
-</div>
+</main>
 
 <script>
 (function() {
