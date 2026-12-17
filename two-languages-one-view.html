@@ -1080,6 +1080,21 @@ footer .foot{
 
 </style>
 <link rel="stylesheet" href="portfolio-accessibility.css">
+<style>
+/* Readability: allocate space to text before decorative connectors. */
+.course-map-head{grid-template-columns:minmax(0,1fr);gap:24px}
+.assignment-chain{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px}
+.assignment-node,.flow-node,.session-lane,.journey-step,.walk-step,.flow-step,.summative-step,.problem-node{min-width:0;height:auto;padding:18px;overflow:visible;overflow-wrap:anywhere}
+.assignment-node strong{font-size:16px;line-height:1.35}
+.assignment-node span{font-size:14px;line-height:1.6}
+.assignment-node:not(:last-child)::after,.flow-node:not(:last-child)::after,.session-lane:not(:last-child)::after,.journey-step::after,.walk-step::after,.flow-step::after,.summative-step::after,.problem-node:not(:last-child)::after{display:none}
+.flow-chain,.session-lanes,.walkthrough-sequence,.flow-steps,.summative-journey-strip,.problem-visual{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.course-map,.course-map-head,.assignment-chain,.assignment-chain>*{min-width:0}
+.top-nav{max-width:calc(100vw - 90px);flex-wrap:wrap;justify-content:center;white-space:normal}
+.top-nav .nav-link{color:#fffaf2!important;font-size:12px!important;font-weight:500!important;opacity:1!important;white-space:nowrap}
+.top-nav .nav-link.active,.top-nav .nav-link:hover{color:#000!important;background:#d4b078!important}
+@media(max-width:680px){.top-nav{max-width:96vw}.assignment-chain{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}}
+</style>
 </head>
 <body>
 <div class="cur" id="cur"></div>
