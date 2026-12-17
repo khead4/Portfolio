@@ -1095,6 +1095,18 @@ footer .foot{
 .top-nav .nav-link.active,.top-nav .nav-link:hover{color:#000!important;background:#d4b078!important}
 @media(max-width:680px){.top-nav{max-width:96vw}.assignment-chain{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}}
 </style>
+<style>
+/* Output readiness: every grid cell accommodates its content, including status labels. */
+.state-flow{min-width:0;padding:clamp(18px,3vw,30px);overflow:visible}
+.state-rail{display:grid;gap:14px;margin-top:22px;min-width:0}
+.state-step{display:grid;grid-template-columns:36px minmax(0,1fr) max-content;grid-template-areas:"number title status" ". description description";align-items:center;gap:10px 14px;padding:18px;min-width:0;height:auto;overflow:visible}
+.state-step i{grid-area:number;width:36px;height:36px;flex-shrink:0;font-size:13px}
+.state-step strong{grid-area:title;min-width:0;font-size:16px;line-height:1.4;overflow-wrap:break-word}
+.state-step span{grid-area:description;min-width:0;font-size:14px;line-height:1.6;text-align:left;overflow-wrap:break-word}
+.state-step .state-pill{grid-area:status;justify-self:start;width:max-content;max-width:100%;min-width:0;box-sizing:border-box;padding:9px 12px;font-size:11px;line-height:1.4;letter-spacing:.08em;white-space:normal;overflow-wrap:break-word;color:#fffaf2}
+.state-step.active .state-pill{color:#baf4e7}
+@media(max-width:600px){.state-step{grid-template-columns:36px minmax(0,1fr);grid-template-areas:"number title" ". description" ". status";padding:16px;gap:10px 12px}}
+</style>
 </head>
 <body>
 <div class="cur" id="cur"></div>
