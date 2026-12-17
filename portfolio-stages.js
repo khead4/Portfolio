@@ -2,11 +2,11 @@
 (function(){
 const nav=document.querySelector('.top-nav'),main=document.querySelector('.main');
 if(!nav||!main)return;
-const items=[...nav.querySelectorAll('a[href^="#"],button[data-target]')].map(link=>{const id=link.dataset.target||link.getAttribute('href').slice(1);return {link,id,panel:id==='top'?main.querySelector('.hero'):document.getElementById(id),name:link.textContent.trim()};}).filter(x=>x.panel);
+const items=[...nav.querySelectorAll('a[href^="#"],button[data-target]')].map(link=>{const id=link.dataset.target||link.getAttribute('href').slice(1);return {link,id,panel:id==='top'?main.querySelector('.hero'):document.getElementById(id),name:link.textContent.trim().replace(/^\d{1,2}\s*[-–—.]?\s+/,'')};}).filter(x=>x.panel);
 if(items.length<2)return;
 document.body.classList.add('stage-mode');
 const header=document.createElement('div');header.className='stage-header';
-const breadcrumb=document.createElement('div');breadcrumb.className='stage-context';const name=document.querySelector('h1')?.textContent.trim().replace(/\s+/g,' ')||document.title.split('·')[0];breadcrumb.innerHTML='<span class="stage-context-kind"></span><span aria-hidden="true"> / </span><span></span>';breadcrumb.lastElementChild.textContent=name;
+const breadcrumb=document.createElement('div');breadcrumb.className='stage-context';const name=document.querySelector('h1')?.innerText.trim().replace(/\s+/g,' ')||document.title.split('·')[0];breadcrumb.innerHTML='<span class="stage-context-kind"></span><span aria-hidden="true"> / </span><span></span>';breadcrumb.lastElementChild.textContent=name;
 const fresh=nav.cloneNode(false);fresh.classList.add('stage-nav');fresh.setAttribute('aria-label','Page stages');nav.replaceWith(fresh);
 items.forEach((x,i)=>{const a=document.createElement('a');a.href='#'+x.id;a.className='stage-link';a.dataset.stageIndex=i;a.textContent=String(i+1).padStart(2,'0')+' '+x.name;x.link=a;fresh.append(a);});
 const meta=document.createElement('div');meta.className='stage-meta';meta.innerHTML='<div class="stage-status"><span class="stage-count" aria-live="polite"></span><div class="stage-progress" aria-hidden="true"><span></span></div></div><div class="stage-quick"><button type="button" class="stage-prev" aria-label="Previous stage">←</button><button type="button" class="stage-next" aria-label="Next stage">→</button><button type="button" class="stage-full" aria-pressed="false">View full page</button></div>';
@@ -34,6 +34,6 @@ function locate(id){const direct=items.findIndex(x=>x.id===id);if(direct>=0)retu
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||fresh.contains(a)||e.defaultPrevented)return;const id=a.getAttribute('href').slice(1),match=locate(id);if(!match)return;e.preventDefault();e.stopImmediatePropagation();go(match.i,{push:false,target:match.target});history.pushState(null,'','#'+id);},true);
 function sync(move){const match=locate(location.hash.slice(1));go(match?.i??0,{push:false,focus:false,move:!!match&&move,target:match?.target});}
 window.addEventListener('popstate',()=>sync(true));window.addEventListener('hashchange',()=>sync(true));
-window.addEventListener('scroll',()=>{if(!full||scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;let i=0;items.forEach((x,j)=>{if(x.panel.getBoundingClientRect().top<=header.offsetHeight+40)i=j;});if(i!==current)render(i);});},{passive:true});
+window.addEventListener('scroll',()=>{if(!full||scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;let i=0;items.forEach((x,j)=>{if(x.panel.getBoundingClientRect().top<=(getComputedStyle(header).position==='sticky'?header.offsetHeight:0)+40)i=j;});if(i!==current)render(i);});},{passive:true});
 const credits=document.createElement('div');credits.className='stage-credits';credits.innerHTML='<a href="image-credits.html">Image credits and references</a>';const footer=main.querySelector('footer')||document.querySelector('footer');if(footer)footer.append(credits);else main.append(credits);sync(false);if(location.hash)requestAnimationFrame(()=>sync(true));
 })();
