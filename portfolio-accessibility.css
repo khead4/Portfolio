@@ -44,3 +44,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="button"]:focus
 .portfolio-skip:focus{transform:none}
 @media(max-width:680px){.portfolio-global{gap:8px}.portfolio-global .global-links a{padding:8px 9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.fade-up,.rv{opacity:1!important;transform:none!important}.geo,.hero-bg{animation:none!important}}
+
+/* Readability pass: retain the dark/gold identity while prioritizing legible content. */
+body{font-size:16px;line-height:1.65}
+:where(main,.main) :is(p,li,dd,td,th,figcaption,blockquote){font-size:16px!important;line-height:1.65!important;font-weight:400!important}
+:where(main,.main) :is(p,li,dd,td,th,figcaption,blockquote){color:var(--text-secondary,#f0ece4)!important}
+:where(main,.main) :is(.project-kicker,.project-sub,.pill,.eyebrow,.signal-label,.fw-sub,.small,.mf-attr){font-size:13px!important;line-height:1.5!important;font-weight:500!important;letter-spacing:.07em!important;opacity:1!important}
+:where(main,.main) :is(.fw-desc,.project-outcome,.signal-text,.signal-item,.proof span,.mf-sub){font-size:16px!important;line-height:1.65!important;font-weight:400!important;color:#f0ece4!important}
+.top-nav .tn-btn{font-size:14px!important;letter-spacing:.04em!important;min-height:44px}
+.sn-flyout a{font-size:14px!important}.sn-flyout-label{font-size:12px!important}
+footer,.foot{font-size:14px!important;line-height:1.6!important;color:#f0ece4!important}
+:where(main,.main) a:not(.btn):not(.tn-btn):not(.project-link){text-underline-offset:.18em}
+@media(max-width:680px){.top-nav .tn-btn{font-size:13px!important}.portfolio-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.portfolio-evidence table{display:block;overflow-x:auto}}
