@@ -437,6 +437,11 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
 .process-actions button{min-height:44px}
 @media(max-width:1050px){.pipeline{justify-content:center;flex-wrap:wrap}.pipe-step{flex:0 1 auto}.pipe-arr{display:none}.two-col{grid-template-columns:1fr}}
 @media(max-width:700px){.pipeline-section{position:sticky;top:0;padding:10px 12px}.pipeline .pipe-node{font-size:11px;padding:8px}.process-meta{font-size:12px}.process-controls button{padding:8px}.cs-section,.outcome-section{padding:32px 20px}.process-bottom{padding:20px}.cs-section .body-text{font-size:15px}}
+</style><link rel="stylesheet" href="portfolio-stages.css">
+<style>
+.botanic-main{width:100%;min-width:0}.botanic-main .cs-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;height:auto!important;min-height:0!important;align-items:center;gap:32px;padding:48px clamp(24px,5vw,72px)!important;overflow:visible}
+.botanic-main .cs-hero>div{min-height:0!important;padding:0!important;min-width:0}.botanic-main .cs-hero iframe{height:clamp(380px,55vh,640px)!important}.botanic-main .cs-title{font-size:clamp(48px,7vw,100px);line-height:1}.botanic-main .cs-sub{font-size:18px;line-height:1.65}.botanic-main .stage-header .pipeline-section{display:flex!important;flex-direction:row!important;padding:8px!important;gap:6px;justify-content:flex-start!important;align-items:stretch}.botanic-main .cs-section,.botanic-main .outcome-section{padding:48px clamp(24px,5vw,72px);min-width:0}.botanic-main .stage-bottom{margin:24px clamp(24px,5vw,72px)}.botanic-main .stage-header{padding:12px clamp(16px,3vw,40px) 0}
+@media(max-width:950px){.botanic-main .cs-hero{grid-template-columns:1fr!important}.botanic-main .cs-hero iframe{height:420px!important}}
 </style></head>
 <body>
 <div class="cur" id="cur"></div>
@@ -491,6 +496,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
   <div class="sn-rule"></div>
 </nav>
 
+<main class="main botanic-main" id="main-content">
 <!-- HERO -->
 <section class="cs-hero" style="position:relative;display:grid;grid-template-columns:55% 45%;background:#000;">
 
@@ -529,7 +535,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
 </section>
 
 <!-- PIPELINE — sticky nav, each step clickable, highlights on scroll -->
-<div class="pipeline-section" role="navigation" aria-label="Case study sections">
+<div class="top-nav pipeline-section" role="navigation" aria-label="Case study sections">
   <div class="pipeline-label">Process</div>
   <div class="pipeline">
     <div class="pipe-step"><a href="#research" class="pipe-node" data-section="research">01 Research</a></div>
@@ -783,7 +789,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
     </div>
   </div>
 </section>
-<section class="cs-section" id="decision" style="padding-top:0;padding-bottom:0;">
+<section class="cs-section" id="decision" data-stage-companion="research" style="padding-top:0;padding-bottom:0;">
   <blockquote class="cs-quote" style="font-size:1.6em;letter-spacing:.02em;">Experience, then <em>Service.</em></blockquote>
 </section>
 
@@ -1072,7 +1078,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
 <!-- ══════════════════════════════════════════════
      IMPACT
 ══════════════════════════════════════════════ -->
-<section class="cs-section">
+<section class="cs-section" data-stage-companion="build">
   <div class="section-step">Impact</div>
   <h2 class="section-title">What the system<br><em>makes possible</em></h2>
   <div class="section-rule"></div>
@@ -1138,6 +1144,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
 <footer class="cs-footer">
   <div class="footer-logo">Head&#174;</div>
 </footer>
+</main>
 
 <script>
 // ── Sidebar fly-out: click to open, click elsewhere to close ──
@@ -1202,30 +1209,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight
   show(0);
 })();
 </script>
-<script>
-(function(){
-const ids=['research','strategy','writing','ia','design','build','live'];
-const names=['Research','Strategy','Writing','IA & Flows','Design','Build','Live'];
-const transitions=['Audience needs inform the strategy and priorities.','The strategy establishes what the site needs to communicate.','The language informs the information architecture and user flows.','The structure guides the visual design.','The visual system informs implementation.','The implementation leads to the live experience.','The published site brings the preceding decisions together.'];
-const links=[...document.querySelectorAll('.pipe-node')];
-const panels=[...document.querySelectorAll('section.cs-section,section.outcome-section')];
-const pipeline=document.querySelector('.pipeline-section');
-const controls=document.createElement('div');controls.className='process-controls';controls.innerHTML='<div class="process-meta"><span id="stage-count" aria-live="polite"></span><button type="button" id="full-mode">View full case study</button></div><div class="process-progress" aria-hidden="true"><span></span></div>';
-pipeline.append(controls);
-const bottom=document.createElement('div');bottom.className='process-bottom';bottom.innerHTML='<div><small>Process connection</small><p id="stage-transition"></p></div><div class="process-actions"><button type="button" id="stage-prev">← Previous</button><button type="button" id="stage-next">Next →</button></div>';
-panels[panels.length-1].after(bottom);
-let current=0,full=false;const visited=new Set();
-let stage=0;panels.forEach(p=>{if(ids.includes(p.id))stage=ids.indexOf(p.id);p.dataset.processStage=stage;});
-function show(index,move){current=Math.max(0,Math.min(ids.length-1,index));visited.add(current);panels.forEach(p=>p.hidden=!full&&Number(p.dataset.processStage)!==current);links.forEach((l,i)=>{l.classList.toggle('active',i===current);l.classList.remove('viewed');if(i===current)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current');});document.getElementById('stage-count').textContent=String(current+1).padStart(2,'0')+' / 07 · '+names[current];controls.querySelector('.process-progress span').style.width=((current+1)/7*100)+'%';document.getElementById('stage-transition').textContent=transitions[current];document.getElementById('stage-prev').disabled=current===0;document.getElementById('stage-next').disabled=current===6;document.getElementById('stage-next').textContent=current===6?'Final stage':names[current+1]+' →';bottom.hidden=full;if(!full){const visible=panels.filter(p=>Number(p.dataset.processStage)===current);visible[visible.length-1].after(bottom);}if(move){history.pushState(null,'','#'+ids[current]);const target=document.getElementById(ids[current]);window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-pipeline.offsetHeight-12),behavior:'instant'});}}
-links.forEach((l,i)=>l.addEventListener('click',e=>{e.preventDefault();if(full){show(i,false);history.pushState(null,'','#'+ids[i]);const target=document.getElementById(ids[i]);window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top-pipeline.offsetHeight-20,behavior:'instant'});return;}show(i,true);}));
-document.getElementById('stage-prev').onclick=()=>show(current-1,true);
-document.getElementById('stage-next').onclick=()=>show(current+1,true);
-document.getElementById('full-mode').onclick=function(){full=!full;this.textContent=full?'View one stage at a time':'View full case study';show(current,false);};
-function syncHash(){const i=ids.indexOf(location.hash.slice(1));show(i<0?0:i,false);}
-window.addEventListener('popstate',syncHash);window.addEventListener('hashchange',syncHash);syncHash();
-window.addEventListener('scroll',()=>{if(!full)return;let i=0;ids.forEach((id,j)=>{const p=document.getElementById(id);if(p.getBoundingClientRect().top<=pipeline.offsetHeight+32)i=j;});if(i!==current)show(i,false);},{passive:true});
-})();
-</script>
+
 <script>
 var _c=document.getElementById('cur'),_cr=document.getElementById('curr');
 var _cx=0,_cy=0,_rx=0,_ry=0;
@@ -1238,5 +1222,6 @@ for(var _i=0;_i<_hh.length;_i++){
   _hh[_i].addEventListener('mouseleave',function(){_c.style.width='6px';_c.style.height='6px';_cr.style.width='28px';_cr.style.height='28px';});
 }
 </script>
+<script src="portfolio-stages.js"></script>
 </body>
 </html>
