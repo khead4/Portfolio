@@ -101,3 +101,20 @@ img,video,canvas{max-width:100%}
  .portfolio-skip{max-width:calc(100vw - 24px);white-space:normal}
 }
 @media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important}.portfolio-motion-toggle,.sn-btn{border:1px solid ButtonText!important}.portfolio-skip{background:Canvas;color:CanvasText}}
+
+/* Remediate measured contrast and narrow-screen failures from the browser audit. */
+.fw-num,.section-number,.goal-num,.sec-num{color:#b89b68!important;opacity:1!important}
+.hero-tag,.meta-label{color:#a5d6e4!important;opacity:1!important;font-size:13px!important}
+body:has(.hero-tag) .meta-label{color:#e1c28e!important}
+.main li>span[style*="opacity:.6"]{color:#d4b078!important;opacity:1!important;font-size:14px!important}
+@media(max-width:700px){
+ .main,.wrap,.hero-grid,.pg-hero,.hero-text,.hero-actions,.skills-list,.skill-row,.two-col{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+ .hero-grid,.pg-hero,.two-col,.two-col.wide,.skills-list .skill-row{grid-template-columns:minmax(0,1fr)!important}
+ .hero-grid>*,.pg-hero>*,.two-col>*{min-width:0!important;max-width:100%!important}
+ .hero-title,.hero-copy,.hero-actions,.pg-hero,.sec-id{overflow-wrap:anywhere}
+ h1.hero-title{font-size:clamp(32px,10vw,60px)!important}
+ .main .wrap{padding-inline:16px!important}
+ .hero-photo{max-width:100%;height:auto}
+ .sec-num{left:0!important;font-size:clamp(36px,12vw,76px)!important}
+ .portfolio-photo-credit{width:auto!important;max-width:100%!important}
+}
