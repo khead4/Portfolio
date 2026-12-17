@@ -67,3 +67,16 @@ footer,.foot{font-size:14px!important;line-height:1.6!important;color:#f0ece4!im
 #visual-evidence thead th,#visual-evidence tbody a{font-size:14px!important;line-height:1.5!important}
 .portfolio-photo-credit{font:400 14px/1.6 system-ui,sans-serif;color:#f0ece4;max-width:32ch;margin:8px 0;overflow-wrap:anywhere}.portfolio-photo-credit a{color:#d4b078;text-decoration:underline}
 @media(max-width:680px){.portfolio-photo-credit{max-width:100%}.project-link,.section-page-link,.link-btn,.cta-primary,.cta-secondary{min-height:44px;align-content:center}.reference-index{overflow-wrap:anywhere}}
+
+/* Accessibility refinements: visible focus, readable controls and reflow. */
+html{scroll-padding-top:120px}
+:focus-visible{outline:3px solid #d4b078!important;outline-offset:4px!important}
+.sn-flyout{visibility:hidden}
+.sn-btn.open+.sn-flyout,.sn-links li:focus-within .sn-flyout{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
+.sn-flyout a{min-height:44px;box-sizing:border-box}
+.portfolio-skip{z-index:2147483647}
+img,video,canvas{max-width:100%}
+:where(main,.main) :is(p,li,figcaption){overflow-wrap:break-word}
+:where(main,.main) a:focus-visible{scroll-margin:120px}
+@media(max-width:680px){.portfolio-global .global-links{max-width:100%;flex-wrap:wrap}.portfolio-global .global-links a{white-space:normal;overflow-wrap:anywhere}.top-nav{white-space:normal;max-width:96vw}.main{min-width:0}.portfolio-evidence{min-width:0}.portfolio-evidence figure{min-width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#tc,.geo,.cur,.cur-r{display:none!important}.rv,.fade-up{opacity:1!important;transform:none!important}}
