@@ -56,3 +56,14 @@ body{font-size:16px;line-height:1.65}
 footer,.foot{font-size:14px!important;line-height:1.6!important;color:#f0ece4!important}
 :where(main,.main) a:not(.btn):not(.tn-btn):not(.project-link){text-underline-offset:.18em}
 @media(max-width:680px){.top-nav .tn-btn{font-size:13px!important}.portfolio-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.portfolio-evidence table{display:block;overflow-x:auto}}
+
+/* Case-study readability: address compact text in cards, evidence and modal views. */
+:root{--dim:#f0ece4;--muted:#e2dbcf}
+:is(.btn,.project-link,.featured-flag,.section-page-link,.link-btn,.text-link,.cs-sec-link,.footer-back,.cta-primary,.cta-secondary,.bp-btn,.wp-link,.wp-nav-btn,.wv-btn,.wv-open-btn,.tb-btn){font-size:14px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:.04em!important;white-space:normal}
+:is(.hero-eyebrow,.hero-panel-label,.section-step-label,.meta-kicker,.badge,.project-meta,.tag,.hero-kicker,.cs-meta-label,.pipe-node,.section-step,.persona-role,.p-tag,.persona-section-label,.comp-brand-site,.comp-city,.comp-tag-label,.comp-heuristic,.diff-label,.info-label,.sg-label,.sg-color-name,.decision-phase,.bp-viewer-label,.bp-counter,.sec-label,.wp-tag,.wp-sub,.wp-badge,.wp-detail-label,.be-copy-label,.wps-tag,.wps-connection-label,.wv-label,.wv-counter,.persona-experience,.persona-connection-label,.pg-eyebrow,.htag,.section-kicker,.card-label,.r-job-org,.r-job-dates,.r-edu-year,.r-edu-gpa,.r-skill,.evidence-kicker,.rd-kicker){font-size:13px!important;line-height:1.5!important;font-weight:500!important;letter-spacing:.05em!important;opacity:1!important;overflow-wrap:anywhere}
+:is(.project-copy,.goal-body,.persona-section-body,.comp-body-txt,.diff-item,.exp-mini-desc,.sg-body,.a11y-body,.lesson-body,.bp-page-body,.sec-body,.be-copy-text,.wt-desc,.wps-point,.wtw-body,.persona-quote,.rd-prompt-text,.rd-prompt-note,.ft-copy,.hero-list-item span){font-size:16px!important;line-height:1.65!important;font-weight:400!important;overflow-wrap:anywhere}
+:is(.goal-title,.a11y-title,.lesson-title,.bp-page-title,.r-title,.r-edu-school){font-size:16px!important;line-height:1.4!important;font-weight:500!important}
+#referencesDisclosureModal .rd-prompt-text,#referencesDisclosureModal .rd-prompt-note{font-size:16px!important;line-height:1.65!important}
+#visual-evidence thead th,#visual-evidence tbody a{font-size:14px!important;line-height:1.5!important}
+.portfolio-photo-credit{font:400 14px/1.6 system-ui,sans-serif;color:#f0ece4;max-width:32ch;margin:8px 0;overflow-wrap:anywhere}.portfolio-photo-credit a{color:#d4b078;text-decoration:underline}
+@media(max-width:680px){.portfolio-photo-credit{max-width:100%}.project-link,.section-page-link,.link-btn,.cta-primary,.cta-secondary{min-height:44px;align-content:center}.reference-index{overflow-wrap:anywhere}}
