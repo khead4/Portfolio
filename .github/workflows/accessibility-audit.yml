@@ -1,0 +1,68 @@
+name: Portfolio accessibility audit
+on:
+  push:
+    branches: [accessibility-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install pinned browser test dependencies
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Audit published portfolio
+        env:
+          SITE_URL: https://portfolio-two-sigma-hwtlmw07ub.vercel.app
+        run: |
+          cat > audit.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const axePath = require.resolve('axe-core/axe.min.js');
+          const pages = ['index.html','All_Projects.html','botanic-elixir.html','two-languages-one-view.html','hydrogen-field-guide.html','macomb-flood.html','portfolio-project.html','research.html','writing.html','design.html','strategy.html','about.html','resume.html','image-credits.html','botanic-elixir-process-preview.html'];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            let failures=0;
+            for(const path of pages){
+              const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+              const result={path};
+              try{
+                const res=await page.goto(process.env.SITE_URL+'/'+path,{waitUntil:'domcontentloaded',timeout:30000});
+                result.http=res.status();
+                if(!res.ok()) throw Error('HTTP '+res.status());
+                await page.waitForTimeout(500);
+                await page.addScriptTag({path:axePath});
+                const scan=async()=>page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,examples:v.nodes.slice(0,3).map(n=>({target:n.target,summary:n.failureSummary}))})),manualReview:r.incomplete.map(v=>({id:v.id,count:v.nodes.length}))};});
+                result.desktop=await scan();
+                const geometry=()=>page.evaluate(()=>({viewport:innerWidth,rootWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,overflow:[...document.querySelectorAll('main *, .main *, .resume *')].filter(e=>{if(e.closest('svg,canvas,[hidden],[inert]'))return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility==='visible'&&s.display!=='none'&&r.width>0&&r.right>innerWidth+2&&r.left>=0&&!e.closest('table');}).slice(0,8).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,120)}))}));
+                await page.keyboard.press('Tab');
+                result.firstFocus=await page.evaluate(()=>({tag:document.activeElement.tagName,text:document.activeElement.textContent.trim().slice(0,90),cls:document.activeElement.className}));
+                const skip=page.locator('.portfolio-skip').first();
+                if(await skip.count()){await skip.focus();await page.keyboard.press('Enter');result.skipFocus=await page.evaluate(()=>document.activeElement.matches('main,[role="main"]'));}
+                const side=page.locator('.sn-btn').first();
+                if(await side.count()&&await side.isVisible()){await side.focus();await page.keyboard.press('Enter');result.menuOpen=await side.getAttribute('aria-expanded');await page.keyboard.press('Escape');result.menuClosed=await side.getAttribute('aria-expanded');}
+                const focusSamples=[];
+                for(let i=0;i<20;i++){await page.keyboard.press('Tab');focusSamples.push(await page.evaluate(()=>({tag:document.activeElement.tagName,name:(document.activeElement.getAttribute('aria-label')||document.activeElement.textContent||'').trim().slice(0,70)})));}
+                result.keyboardSample=focusSamples;
+                result.landmarks=await page.locator('main,[role="main"]').count();
+                result.accessibilityTreeSample=(await page.locator('body').ariaSnapshot()).slice(0,650);
+                // 200% browser-scale proxy: 1280 CSS pixels becomes 640. This is not a text-only zoom test.
+                await page.setViewportSize({width:640,height:450});
+                result.zoom200Proxy=await geometry();
+                await page.setViewportSize({width:320,height:800});
+                result.reflow320=await geometry();
+                result.mobile=await scan();
+                if(result.desktop.violations.length||result.mobile.violations.length||result.reflow320.rootWidth>322||result.skipFocus===false) failures++;
+              }catch(e){result.error=String(e);failures++;}
+              console.log('AUDIT '+JSON.stringify(result));
+              await page.close();
+            }
+            await browser.close();
+            console.log('PAGES_WITH_DETECTED_ISSUES='+failures);
+            console.log('LIMITATIONS: automated axe and sampled keyboard only; screen reader, true text enlargement, complete keyboard coverage and modal behavior need manual or dedicated testing.');
+            if(failures) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node audit.cjs
