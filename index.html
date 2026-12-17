@@ -288,11 +288,11 @@
 <nav class="top-nav" id="topNav">
   <a class="tn-btn active" href="#top" data-target="top">Home</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="All_Projects.html">Projects</a>
+  <a class="tn-btn" href="All_Projects.html" data-target="projects">Projects</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="design.html">Approach</a>
+  <a class="tn-btn" href="design.html" data-target="disciplines">Approach</a>
   <div class="tn-div"></div>
-  <a class="tn-btn" href="about.html">About</a>
+  <a class="tn-btn" href="about.html" data-target="about">About</a>
   <div class="tn-div"></div>
   <a class="tn-btn" href="All_Projects.html">All Projects &#8599;</a>
 </nav>
@@ -748,31 +748,30 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a) {
   });
 });
 
-var snEls = [document.getElementById('sn0'), document.getElementById('sn1'), document.getElementById('sn2'), document.getElementById('sn3')];
-var secIds = ['projects', 'disciplines', 'about'];
-window.addEventListener('scroll', function() {
-  var ac = 0;
-  for (var i = 0; i < secIds.length; i++) {
-    var el = document.getElementById(secIds[i]);
-    if (el && window.scrollY >= el.offsetTop - 220) ac = i + 1;
-  }
-  for (var i = 0; i < snEls.length; i++) {
-    if (snEls[i]) snEls[i].classList.toggle('act', i === ac);
-  }
-}, {passive: true});
-
-// Top nav scroll spy
+// Synchronize navigation with the section actually in view.
+var snEls = ['sn0','sn1','sn2','sn3'].map(function(id){return document.getElementById(id);});
 var tnBtns = document.querySelectorAll('.tn-btn[data-target]');
 var tnSecIds = ['top','projects','disciplines','about'];
-window.addEventListener('scroll', function() {
-  var y = window.scrollY + 160;
-  var cur = 'top';
-  tnSecIds.forEach(function(id) {
+function syncPortfolioNavigation(){
+  var nav = document.getElementById('topNav');
+  var threshold = Math.max(nav ? nav.getBoundingClientRect().bottom + 24 : 100, window.innerHeight * .35);
+  var current = 'top';
+  tnSecIds.slice(1).forEach(function(id){
     var el = document.getElementById(id);
-    if (el && el.offsetTop <= y) cur = id;
+    if(el && el.getBoundingClientRect().top <= threshold) current = id;
   });
-  tnBtns.forEach(function(b) { b.classList.toggle('active', b.dataset.target === cur); });
-}, {passive:true});
+  if(window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'about';
+  tnBtns.forEach(function(b){
+    var active = b.dataset.target === current;
+    b.classList.toggle('active',active);
+    if(active) b.setAttribute('aria-current','location'); else b.removeAttribute('aria-current');
+  });
+  snEls.forEach(function(b,i){if(b)b.classList.toggle('act',tnSecIds[i]===current);});
+}
+window.addEventListener('scroll',syncPortfolioNavigation,{passive:true});
+window.addEventListener('resize',syncPortfolioNavigation);
+window.addEventListener('load',syncPortfolioNavigation);
+syncPortfolioNavigation();
 document.querySelectorAll('.sn-btn').forEach(function(b) {
   b.addEventListener('click', function(e) {
     e.stopPropagation();
