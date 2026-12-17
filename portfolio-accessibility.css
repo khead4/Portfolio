@@ -1,0 +1,22 @@
+/* Shared external stylesheet: base rules followed by more specific overrides demonstrate the cascade. */
+body { color: #fffaf2; }
+a { color: #d4b078; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #fffaf2; outline-offset: 4px; }
+.top-nav { background: #08080b !important; border-color: #d4b078 !important; }
+.top-nav .tn-btn { color: #fffaf2 !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: .06em !important; opacity: 1 !important; }
+.top-nav .tn-btn.active, .top-nav .tn-btn:hover { background: #d4b078 !important; color: #000 !important; }
+@media(max-width:680px){ .top-nav { max-width: 96vw; flex-wrap: wrap; justify-content:center; } .top-nav .tn-btn { padding: 8px 9px !important; } }
+html { scroll-padding-top: 100px; }
+.portfolio-evidence { padding: 56px 0; color: #fffaf2; }
+.portfolio-evidence h2 { font-size: 30px; margin-bottom: 20px; }
+.portfolio-evidence p, .portfolio-evidence figcaption, .portfolio-evidence td, .portfolio-evidence th, .portfolio-evidence summary { font-size: 16px; line-height: 1.65; color: #fffaf2; }
+.portfolio-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+.portfolio-gallery figure { margin:0; border:1px solid #d4b078; padding:12px; }
+.portfolio-gallery img { width:100%; height:auto; display:block; }
+.portfolio-gallery figcaption { margin-top:10px; }
+.portfolio-evidence table { border-collapse:collapse; width:100%; margin:24px 0; }
+.portfolio-evidence th, .portfolio-evidence td { border:1px solid #a78b60; padding:12px; text-align:left; }
+.portfolio-evidence summary { cursor:pointer; padding:12px 0; }
+.portfolio-evidence a { color:#d4b078; text-decoration:underline; }
+.portfolio-evidence .external-links { display:flex; flex-wrap:wrap; gap:20px; margin:20px 0; }
+@media(prefers-reduced-motion:reduce){ * {scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important;} .rv{opacity:1!important;transform:none!important;} }
