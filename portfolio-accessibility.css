@@ -80,3 +80,24 @@ img,video,canvas{max-width:100%}
 :where(main,.main) a:focus-visible{scroll-margin:120px}
 @media(max-width:680px){.portfolio-global .global-links{max-width:100%;flex-wrap:wrap}.portfolio-global .global-links a{white-space:normal;overflow-wrap:anywhere}.top-nav{white-space:normal;max-width:96vw}.main{min-width:0}.portfolio-evidence{min-width:0}.portfolio-evidence figure{min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#tc,.geo,.cur,.cur-r{display:none!important}.rv,.fade-up{opacity:1!important;transform:none!important}}
+
+/* WCAG 2.2 AA improvements: synchronize actual visibility with disclosure state. */
+.sidenav .sn-links li .sn-btn:not(.open)+.sn-flyout{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.sidenav .sn-links li .sn-btn.open+.sn-flyout{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(-50%) translateX(0)}
+.sn-flyout{max-width:min(300px,calc(100vw - 90px));max-height:80vh;overflow:auto;white-space:normal}
+.sn-flyout a{white-space:normal;overflow-wrap:anywhere}
+.portfolio-motion-toggle{display:block;margin:16px auto;padding:10px 18px;min-height:44px;min-width:44px;border:1px solid #d4b078;background:#08080b;color:#fffaf2;font:500 14px/1.5 system-ui,sans-serif;border-radius:6px;cursor:pointer}
+.portfolio-motion-paused *, .portfolio-motion-paused *::before,.portfolio-motion-paused *::after{animation-play-state:paused!important;scroll-behavior:auto!important;transition-duration:0s!important}
+.portfolio-motion-paused :is(.rv,.fade-up,.hero-title,.hero-copy,.hero-actions,.signal-card){opacity:1!important;transform:none!important}
+.portfolio-motion-paused :is(#tc,.geo,.cur,.cur-r,.marquee-band){display:none!important}
+:where(button,[role="button"],input:not([type="hidden"]),select,textarea){min-width:24px;min-height:24px}
+:where(input:not([type="hidden"]),select,textarea){font:inherit}
+:where(main,[role="main"]):focus{outline:none}
+:where(main,[role="main"]) :is(a,button,[role="button"],input,select,textarea,summary):focus-visible{scroll-margin-block:120px 24px}
+@media(max-width:480px){
+ .top-nav{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin:8px auto!important;width:fit-content;max-width:100%;z-index:10}
+ .portfolio-global .global-links a{min-height:44px}
+ .portfolio-evidence :is(th,td){min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .portfolio-skip{max-width:calc(100vw - 24px);white-space:normal}
+}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important}.portfolio-motion-toggle,.sn-btn{border:1px solid ButtonText!important}.portfolio-skip{background:Canvas;color:CanvasText}}
