@@ -754,7 +754,7 @@ var tnBtns = document.querySelectorAll('.tn-btn[data-target]');
 var tnSecIds = ['top','projects','disciplines','about'];
 function syncPortfolioNavigation(){
   var nav = document.getElementById('topNav');
-  var threshold = Math.max(nav ? nav.getBoundingClientRect().bottom + 24 : 100, window.innerHeight * .35);
+  var threshold = Math.max(nav ? nav.getBoundingClientRect().bottom + 24 : 100, window.innerHeight * .55);
   var current = 'top';
   tnSecIds.slice(1).forEach(function(id){
     var el = document.getElementById(id);
