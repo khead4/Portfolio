@@ -8,9 +8,9 @@
   <style>
     :root {
       --bg:#000000;
-      --gold:#b8965a;--gold2:#d4b078;
-      --cream:rgba(240,236,228,.92);--dim:rgba(240,236,228,.52);
-      --muted:rgba(240,236,228,.26);
+      --gold:#d4b078;--gold2:#d4b078;
+      --cream:#fffaf2;--dim:#f0ece4;
+      --muted:#e2dbcf;
       --border:rgba(240,236,228,.07);--border2:rgba(184,150,90,.18);
       --card:rgba(8,8,11,.68);
       --serif:'Playfair Display',Georgia,serif;
@@ -48,11 +48,11 @@
     .r-head::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
     .r-name{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:400;line-height:1;letter-spacing:-.01em;margin-bottom:6px}
     .r-name em{font-style:italic;color:var(--gold2)}
-    .r-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.8;font-weight:300;margin-bottom:20px}
+    .r-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:1;font-weight:300;margin-bottom:20px}
     .r-contact{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px;color:var(--dim);font-weight:300}
     .r-contact a{color:var(--gold);text-decoration:none;transition:color .2s}
     .r-contact a:hover{color:var(--gold2)}
-    .r-contact span::before{content:'·';margin-right:24px;color:var(--border2)}
+    .r-contact span::before{content:'·';margin-right:24px;color:var(--gold)}
     .r-contact span:first-child::before{display:none}
 
     /* RESUME BODY */
@@ -72,11 +72,11 @@
     .r-job-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:4px;flex-wrap:wrap}
     .r-job-title{font-family:var(--serif);font-size:17px;font-weight:400;transition:color .2s}
     .r-job-title:hover{color:var(--gold2)}
-    .r-job-org{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.75;font-weight:300}
+    .r-job-org{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:1;font-weight:300}
     .r-job-dates{font-size:11px;color:var(--muted);font-weight:300;white-space:nowrap;letter-spacing:.06em}
     .r-job-bullets{margin-top:10px;display:flex;flex-direction:column;gap:6px;padding-left:0;list-style:none}
     .r-job-bullets li{font-size:13px;color:var(--dim);line-height:1.75;font-weight:300;padding-left:16px;position:relative;transition:color .25s}
-    .r-job-bullets li::before{content:'→';position:absolute;left:0;color:var(--gold);opacity:.5;font-size:10px;top:2px}
+    .r-job-bullets li::before{content:'→';position:absolute;left:0;color:var(--gold);opacity:1;font-size:10px;top:2px}
     .r-job-bullets li:hover{color:var(--cream)}
     .r-job-bullets li:hover::before{opacity:1}
 
@@ -85,9 +85,9 @@
     .r-edu-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:12px 16px;border:1px solid var(--border);transition:border-color .25s,padding-left .25s}
     .r-edu-item:hover{border-color:rgba(184,150,90,.3);padding-left:20px}
     .r-edu-degree{font-size:13px;font-weight:300;color:var(--cream);line-height:1.5}
-    .r-edu-school{font-size:11px;color:var(--gold);opacity:.7;font-weight:300;letter-spacing:.06em;margin-top:2px}
+    .r-edu-school{font-size:11px;color:var(--gold);opacity:1;font-weight:300;letter-spacing:.06em;margin-top:2px}
     .r-edu-year{font-size:11px;color:var(--muted);font-weight:300;white-space:nowrap;text-align:right}
-    .r-edu-gpa{font-size:10px;color:var(--gold);opacity:.7;font-weight:300;text-align:right;margin-top:2px}
+    .r-edu-gpa{font-size:10px;color:var(--gold);opacity:1;font-weight:300;text-align:right;margin-top:2px}
 
     /* SKILLS */
     .r-skills{display:flex;flex-wrap:wrap;gap:6px}
