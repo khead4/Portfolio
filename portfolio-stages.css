@@ -1,0 +1,15 @@
+/* Shared process presentation */
+.stage-mode [hidden]{display:none!important}
+.stage-mode .stage-nav{position:sticky!important;top:0!important;left:auto!important;transform:none!important;margin:0 auto!important;max-width:100%!important;width:fit-content;z-index:160;background:#08080b!important;display:flex!important;flex-wrap:wrap;justify-content:center;padding:8px 12px!important;box-sizing:border-box}
+.stage-nav .tn-steps{display:flex;flex-wrap:wrap;justify-content:center}
+.stage-nav a,.stage-nav button{white-space:normal!important;line-height:1.4!important;padding:10px 12px!important;font-size:12px!important;font-weight:500!important;color:#fffaf2!important;background:transparent!important;opacity:1!important}
+.stage-nav [aria-current="step"],.stage-nav [aria-current="step"]:hover{background:#d4b078!important;color:#000!important;border-radius:30px}
+.stage-nav .tn-arr,.stage-nav .tn-div{display:none}
+.stage-meta{position:relative;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(20px,5vw,80px);background:#08080b;color:#fffaf2;border-bottom:1px solid #443727;font-size:14px}
+.stage-progress{width:100%;height:3px;background:#34302a}.stage-progress span{display:block;height:100%;background:#d4b078}
+.stage-meta button,.stage-bottom button{font:inherit;min-height:44px;padding:10px 16px;background:#101014;color:#fffaf2;border:1px solid #d4b078;cursor:pointer}
+.stage-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:24px clamp(20px,5vw,80px);color:#fffaf2;background:#08080b;border-top:1px solid #443727}
+.stage-bottom .stage-next:not(:disabled){background:#d4b078;color:#000}.stage-bottom button:disabled{opacity:.55;cursor:default}
+.stage-mode .main{min-width:0}.stage-mode section,.stage-mode .about-section{min-width:0;overflow-wrap:break-word;scroll-margin-top:110px}
+@media(max-width:680px){.stage-nav a,.stage-nav button{font-size:11px!important;padding:7px!important}.stage-meta,.stage-bottom{padding:12px 20px}}
+@media print{.stage-mode [hidden]{display:block!important}.stage-nav,.stage-meta,.stage-bottom{display:none!important}}
