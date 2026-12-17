@@ -250,7 +250,10 @@
 #visual-evidence details{margin-top:24px;padding:12px 18px;background:var(--card);border:1px solid var(--border2)}
 @media(max-width:680px){#visual-evidence .directory-head{display:block}#visual-evidence .directory-head p{margin-top:12px}#visual-evidence .directory-panel{padding:10px}#visual-evidence th,#visual-evidence td{padding:10px 5px}#visual-evidence tbody a{padding:5px;font-size:12px}#visual-evidence tbody th{font-size:15px}}
 </style>
-</head>
+<style>
+.hero{min-height:0!important;padding:64px 0 56px!important;align-items:center}.hero::after{height:100px}.hero-grid{align-items:center;gap:clamp(24px,4vw,56px)}h1.hero-title{font-size:clamp(42px,5.6vw,76px);line-height:1.04}.hero-copy{font-size:17px;line-height:1.7}.hero .signal-card{padding:24px;gap:16px}.signal-quote{font-size:22px}.signal-text,.signal-item{font-size:15px}.section{padding:64px 0}.projects-grid{gap:20px}.project p,.project-outcome{font-size:15px;line-height:1.65}.project-link{font-size:13px;min-height:44px;display:flex;align-items:center}.project-sub,.project-kicker{font-size:12px}.project-num{color:#d4b078!important}.pill{font-size:11px}.geo{display:none}.hero .btn{font-size:13px;min-height:44px}.portfolio-global{position:sticky;top:0;z-index:190}.foot{flex-wrap:wrap;line-height:1.6}.section-head{margin-bottom:32px}.about-card p{font-size:16px}.fw-desc{font-size:15px;line-height:1.7}
+@media(max-width:680px){.hero{padding:36px 0!important}.section{padding:40px 0}.project.featured{flex-direction:column}.project.featured .pc-cover{width:100%;min-height:0;height:200px}.project.featured .pc-body{padding:24px}}
+</style></head>
 <body>
 
 <div class="cur" id="cur"></div>
@@ -306,19 +309,10 @@
   <div class="sn-rule"></div>
 </nav>
 
-<nav class="top-nav" id="topNav">
-  <a class="tn-btn active" href="#top" data-target="top">Home</a>
-  <div class="tn-div"></div>
-  <a class="tn-btn" href="All_Projects.html" data-target="projects">Projects</a>
-  <div class="tn-div"></div>
-  <a class="tn-btn" href="design.html" data-target="disciplines">Approach</a>
-  <div class="tn-div"></div>
-  <a class="tn-btn" href="about.html" data-target="about">About</a>
-  <div class="tn-div"></div>
-  <a class="tn-btn" href="All_Projects.html">All Projects &#8599;</a>
-</nav>
+
 
 <main class="main" id="top">
+<nav class="portfolio-global" aria-label="Portfolio"><a class="global-brand" href="index.html">Head® · Kaitlyn Head</a><div class="global-links"><a href="index.html" aria-current="page">Home</a><a href="All_Projects.html">Projects</a><a href="design.html">Approach</a><a href="about.html">About</a><a href="resume.html">Résumé</a></div></nav>
 
   <!-- HERO -->
   <section class="hero">
@@ -337,12 +331,12 @@
 
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Kaitlyn Head · Product Design · UX Research · Strategy</div>
+        <div class="eyebrow">Kaitlyn Head · UX Research &amp; Product Design</div>
         <h1 class="hero-title">I design systems that turn <em>unclear human needs</em> into clear decisions.</h1>
-        <p class="hero-copy">Research-grounded. Human-centered. Built to ship. I work on products where users arrive without clear language, stable intent, or much cognitive energy — and design the structure that helps them move forward.</p>
+        <p class="hero-copy">I research how people interpret unfamiliar systems and translate those findings into accessible interfaces, information architecture, and product decisions. Explore the case studies below to see the process from research through implementation.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#projects">View selected work</a>
-          <a class="btn secondary" href="#about">About</a>
+          <a class="btn secondary" href="resume.html">View résumé</a>
         </div>
       </div>
       <aside class="signal-card">
