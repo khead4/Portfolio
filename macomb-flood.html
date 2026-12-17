@@ -268,6 +268,7 @@ a{color:inherit;text-decoration:none}
 
 </style>
 <link rel="stylesheet" href="portfolio-accessibility.css">
+<link rel="stylesheet" href="portfolio-stages.css">
 </head>
 <body>
 <div class="cur" id="cur"></div>
@@ -1477,5 +1478,6 @@ document.querySelectorAll('a,button,.persona-card,.compare-site,.c8-card').forEa
   links.forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();var id=l.getAttribute('href').replace('#','');var sec=document.getElementById(id);if(sec)sec.scrollIntoView({behavior:'smooth'});setA(id);});});
 })();
 </script>
+<script src="portfolio-stages.js"></script>
 </body>
 </html>
