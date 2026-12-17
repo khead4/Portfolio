@@ -255,6 +255,8 @@
 <style>
 .hero{min-height:0!important;padding:64px 0 56px!important;align-items:center}.hero::after{height:100px}.hero-grid{align-items:center;gap:clamp(24px,4vw,56px)}h1.hero-title{font-size:clamp(42px,5.6vw,76px);line-height:1.04}.hero-copy{font-size:17px;line-height:1.7}.hero .signal-card{padding:24px;gap:16px}.signal-quote{font-size:22px}.signal-text,.signal-item{font-size:15px}.section{padding:64px 0}.projects-grid{gap:20px}.project p,.project-outcome{font-size:15px;line-height:1.65}.project-link{font-size:13px;min-height:44px;display:flex;align-items:center}.project-sub,.project-kicker{font-size:12px}.project-num{color:#d4b078!important}.pill{font-size:11px}.geo{display:none}.hero .btn{font-size:13px;min-height:44px}.portfolio-global{position:sticky;top:0;z-index:190}.foot{flex-wrap:wrap;line-height:1.6}.section-head{margin-bottom:32px}.about-card p{font-size:16px}.fw-desc{font-size:15px;line-height:1.7}
 @media(max-width:680px){.hero{padding:36px 0!important}.section{padding:40px 0}.project.featured{flex-direction:column}.project.featured .pc-cover{width:100%;min-height:0;height:200px}.project.featured .pc-body{padding:24px}}
+</style><style>
+.directory-filter{display:grid;gap:8px;margin-bottom:24px;max-width:540px}.directory-filter label{font-size:15px;font-weight:500}.directory-filter>div{display:flex;gap:10px;flex-wrap:wrap}.directory-filter input{flex:1;min-width:150px;max-width:100%;font:inherit;color:#fffaf2;background:#101014;border:1px solid #a88b58;padding:12px 14px;min-height:44px}.directory-filter input::placeholder{color:#e2dbcf}.directory-filter button{font:inherit;background:transparent;color:#fffaf2;border:1px solid #a88b58;padding:10px 16px;min-height:44px}.directory-filter p{font-size:13px!important}.directory-panel tr[hidden]{display:none!important}.portfolio-evidence .directory-panel{overflow-x:auto}
 </style></head>
 <body>
 <a class="portfolio-skip" href="#top">Skip to main content</a>
@@ -307,7 +309,7 @@
         <span class="sn-flyout-label">About</span>
         <a href="about.html">About Kaitlyn</a>
         <a href="resume.html">Résumé</a>
-        <a href="https://linkedin.com/in/kaitlyn-head" target="_blank">LinkedIn &#8599;</a>
+        <a href="https://linkedin.com/in/kaitlyn-head" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
       </div>
     </li>
   </ul>
@@ -655,7 +657,10 @@
 <p style="margin-top:20px"><a href="image-credits.html">Image credits and references</a></p>
 <div class="section-head directory-head"><div><div class="eyebrow">Explore the work</div><h2>Project directory</h2></div><p>Research, design and published prototypes.</p></div>
 <!-- Advanced HTML5 element 3: semantic table with caption, column and row headings. Internal and external links; external links open in a new tab. -->
-<div class="directory-panel"><table><caption>Selected projects and their published prototypes</caption><thead><tr><th scope="col">Project</th><th scope="col">Case study</th><th scope="col">External prototype (opens in a new tab)</th></tr></thead><tbody>
+<div class="directory-panel">
+<!-- Advanced HTML5 element 5: accessible project search form. No data is submitted or stored. -->
+<form id="project-filter" role="search" class="directory-filter"><label for="project-search">Find a project</label><div><input id="project-search" type="search" placeholder="Search project names" autocomplete="off"><button type="reset">Clear</button></div><p id="project-filter-status" role="status" aria-live="polite">4 projects</p></form>
+<table><caption>Selected projects and their published prototypes</caption><thead><tr><th scope="col">Project</th><th scope="col">Case study</th><th scope="col">External prototype (opens in a new tab)</th></tr></thead><tbody>
 <tr><th scope="row">Botanic Elixir</th><td><a href="botanic-elixir.html">Case study</a></td><td><a href="https://botanic-elixir.vercel.app/learn-more.html" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr>
 <tr><th scope="row">Hydrogen Field Guide</th><td><a href="hydrogen-field-guide.html">Case study</a></td><td><a href="https://hydrogen-fuel-cells.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr>
 <tr><th scope="row">Macomb Flood Response</th><td><a href="macomb-flood.html">Case study</a></td><td><a href="https://flood-ivory.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr><tr><th scope="row">Two Languages, One View</th><td><a href="two-languages-one-view.html">Case study</a></td><td><a href="https://two-languages-one-view.onrender.com/?v=5e9c1dd" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr></tbody></table></div>
@@ -786,5 +791,7 @@ document.addEventListener('click', function() {
   document.querySelectorAll('.sn-btn').forEach(function(x) { x.classList.remove('open'); });
 });
 </script>
-</body>
+<script>
+(function(){const form=document.getElementById('project-filter'),input=document.getElementById('project-search'),status=document.getElementById('project-filter-status');if(!form)return;const rows=[...document.querySelectorAll('.directory-panel tbody tr')];function update(){const q=input.value.trim().toLowerCase();let n=0;rows.forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(q);if(!row.hidden)n++;});status.textContent=n+' project'+(n===1?'':'s')+(n===0?' — try another search':'');}form.addEventListener('submit',e=>{e.preventDefault();update();});input.addEventListener('input',update);form.addEventListener('reset',()=>setTimeout(update,0));update();})();
+</script></body>
 </html>
