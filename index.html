@@ -227,8 +227,10 @@
       .top-nav{top:12px;margin-left:0;font-size:8px}
     }
   </style>
-  <link rel="stylesheet" href="portfolio-accessibility.css">
-  <style>/* Page-specific cascade: later and more specific than the shared base. */ .portfolio-evidence a { font-weight: 500; } .portfolio-evidence figcaption strong { color: #d4b078; }</style>
+  <!-- Required CSS method 3: external stylesheet; base selectors are overridden by more specific selectors in the file and page styles. -->
+<link rel="stylesheet" href="portfolio-accessibility.css">
+  <!-- Required CSS method 2: internal styles and cascade; later, more specific rules override earlier rules. -->
+<style>/* Page-specific cascade: later and more specific than the shared base. */ .portfolio-evidence a { font-weight: 500; } .portfolio-evidence figcaption strong { color: #d4b078; }</style>
 <style>
 #visual-evidence .portfolio-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;align-items:stretch}
 #visual-evidence .portfolio-gallery figure{display:flex;flex-direction:column;min-width:0;padding:16px;background:var(--card);border:1px solid var(--border2)}
@@ -255,10 +257,13 @@
 @media(max-width:680px){.hero{padding:36px 0!important}.section{padding:40px 0}.project.featured{flex-direction:column}.project.featured .pc-cover{width:100%;min-height:0;height:200px}.project.featured .pc-body{padding:24px}}
 </style></head>
 <body>
+<a class="portfolio-skip" href="#top">Skip to main content</a>
+<!-- Assignment: linked HTML pages, semantic navigation, paragraph and character formatting, SVG, canvas, tables, details, four distinct images, and three CSS methods. -->
 
 <div class="cur" id="cur"></div>
 <div class="cur-r" id="curr"></div>
-<canvas id="tc"></canvas>
+<!-- Advanced HTML5 element 1: canvas (decorative graphics). -->
+<canvas id="tc" aria-hidden="true"></canvas>
 
 <nav class="sidenav">
   <a href="index.html" class="sn-logo">Head<sup>&#174;</sup></a>
@@ -316,7 +321,8 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="geo" style="top:13%;right:10%;animation-duration:22s;animation-delay:-5s;opacity:.09">
+    <!-- Required CSS method 1: inline style on HTML element. Advanced HTML5 element 2: SVG. -->
+<div class="geo" style="top:13%;right:10%;animation-duration:22s;animation-delay:-5s;opacity:.09">
       <svg width="90" height="90" viewBox="0 0 90 90" fill="none"><polygon points="45,5 84,72 6,72" stroke="rgba(184,150,90,.8)" stroke-width="1" fill="none"/><polygon points="45,18 72,67 18,67" stroke="rgba(184,150,90,.32)" stroke-width=".5" fill="none"/></svg>
     </div>
     <div class="geo" style="top:33%;right:5%;animation-duration:30s;animation-delay:-14s;opacity:.06">
@@ -332,7 +338,8 @@
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Kaitlyn Head · UX Research &amp; Product Design</div>
-        <h1 class="hero-title">I design systems that turn <em>unclear human needs</em> into clear decisions.</h1>
+        <!-- Paragraph and character formatting examples: p, br, strong, em; headings provide semantic hierarchy. -->
+<h1 class="hero-title">I design systems that turn <em>unclear human needs</em> into clear decisions.</h1>
         <p class="hero-copy">I research how people interpret unfamiliar systems and translate those findings into accessible interfaces, information architecture, and product decisions. Explore the case studies below to see the process from research through implementation.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#projects">View selected work</a>
@@ -639,6 +646,7 @@
 
 <section class="portfolio-evidence section" id="visual-evidence"><div class="wrap">
 <h2>Selected visual work</h2><p>Research and interface artifacts from the Botanic Elixir case study.</p>
+<!-- Four distinct raster images with descriptive alt attributes; see image-credits.html for APA-style source references. -->
 <div class="portfolio-gallery"><figure><!-- Image credit: Concept board examining the components of a third place.. Adobe Firefly-assisted imagery, as reported by the portfolio author; generation date and model not supplied. -->
 <img src="botanic_business_plan_third_place_breakdown.png" alt="Concept board examining the components of a third place." loading="lazy"><figcaption><strong>Figure 1. Third-place breakdown</strong><br>Portfolio concept board. Image development: Adobe Firefly (as reported by the portfolio author).</figcaption></figure><figure><!-- Image credit: Concept board outlining the need for an adaptive third place.. Adobe Firefly-assisted imagery, as reported by the portfolio author; generation date and model not supplied. -->
 <img src="botanic_business_plan_concept_need.png" alt="Concept board outlining the need for an adaptive third place." loading="lazy"><figcaption><strong>Figure 2. Adaptive third-place opportunity</strong><br>Portfolio concept board. Image development: Adobe Firefly (as reported by the portfolio author).</figcaption></figure><figure><!-- Image credit: Visual board organizing research insights into a model.. Adobe Firefly-assisted imagery, as reported by the portfolio author; generation date and model not supplied. -->
@@ -646,10 +654,12 @@
 <a class="evidence-media" href="images/Elixir_Page_Snippet.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Botanic Elixir interface"><img src="images/Elixir_Page_Snippet.png" alt="Interface screenshot showing navigation, hero hierarchy and content modules." loading="lazy"></a><figcaption><strong>Figure 4. Botanic Elixir interface</strong><br>Interface screenshot · Navigation and visual hierarchy. <a href="botanic-elixir.html">View case study</a>.</figcaption></figure></div>
 <p style="margin-top:20px"><a href="image-credits.html">Image credits and references</a></p>
 <div class="section-head directory-head"><div><div class="eyebrow">Explore the work</div><h2>Project directory</h2></div><p>Research, design and published prototypes.</p></div>
+<!-- Advanced HTML5 element 3: semantic table with caption, column and row headings. Internal and external links; external links open in a new tab. -->
 <div class="directory-panel"><table><caption>Selected projects and their published prototypes</caption><thead><tr><th scope="col">Project</th><th scope="col">Case study</th><th scope="col">External prototype (opens in a new tab)</th></tr></thead><tbody>
 <tr><th scope="row">Botanic Elixir</th><td><a href="botanic-elixir.html">Case study</a></td><td><a href="https://botanic-elixir.vercel.app/learn-more.html" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr>
 <tr><th scope="row">Hydrogen Field Guide</th><td><a href="hydrogen-field-guide.html">Case study</a></td><td><a href="https://hydrogen-fuel-cells.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr>
 <tr><th scope="row">Macomb Flood Response</th><td><a href="macomb-flood.html">Case study</a></td><td><a href="https://flood-ivory.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr><tr><th scope="row">Two Languages, One View</th><td><a href="two-languages-one-view.html">Case study</a></td><td><a href="https://two-languages-one-view.onrender.com/?v=5e9c1dd" target="_blank" rel="noopener noreferrer">Live prototype</a></td></tr></tbody></table></div>
+<!-- Advanced HTML5 element 4: details and summary (interactive disclosure). -->
 <details><summary>How to explore the portfolio</summary><p>Choose a case study to read about the research, design decisions and implementation, or open its published prototype in a new tab.</p></details>
 </div></section>
   <footer>
@@ -665,6 +675,7 @@
 <script>
 (function() {
   var canvas = document.getElementById('tc');
+  if (!window.THREE || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -763,30 +774,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a) {
   });
 });
 
-// Synchronize navigation with the section actually in view.
-var snEls = ['sn0','sn1','sn2','sn3'].map(function(id){return document.getElementById(id);});
-var tnBtns = document.querySelectorAll('.tn-btn[data-target]');
-var tnSecIds = ['top','projects','disciplines','about'];
-function syncPortfolioNavigation(){
-  var nav = document.getElementById('topNav');
-  var threshold = Math.max(nav ? nav.getBoundingClientRect().bottom + 24 : 100, window.innerHeight * .55);
-  var current = 'top';
-  tnSecIds.slice(1).forEach(function(id){
-    var el = document.getElementById(id);
-    if(el && el.getBoundingClientRect().top <= threshold) current = id;
-  });
-  if(window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'about';
-  tnBtns.forEach(function(b){
-    var active = b.dataset.target === current;
-    b.classList.toggle('active',active);
-    if(active) b.setAttribute('aria-current','location'); else b.removeAttribute('aria-current');
-  });
-  snEls.forEach(function(b,i){if(b)b.classList.toggle('act',tnSecIds[i]===current);});
-}
-window.addEventListener('scroll',syncPortfolioNavigation,{passive:true});
-window.addEventListener('resize',syncPortfolioNavigation);
-window.addEventListener('load',syncPortfolioNavigation);
-syncPortfolioNavigation();
 document.querySelectorAll('.sn-btn').forEach(function(b) {
   b.addEventListener('click', function(e) {
     e.stopPropagation();
