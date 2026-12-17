@@ -342,6 +342,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
     .cur{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s}
     .cur-r{position:fixed;width:28px;height:28px;border-radius:50%;border:1px solid rgba(184,150,90,.4);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
   </style>
+<link rel="stylesheet" href="styles/portfolio.css">
 </head>
 <body>
 <div class="cur" id="cur"></div>
@@ -355,9 +356,9 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
       <div class="sn-flyout">
         <span class="sn-flyout-label">Portfolio</span>
         <a href="index.html">Home</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#disciplines">Approach</a>
-        <a href="index.html#about">About</a>
+        <a href="All_Projects.html">Projects</a>
+        <a href="approach.html">Approach</a>
+        <a href="about.html">About</a>
         <a href="All_Projects.html">All Projects</a>
       </div>
     </li>
@@ -412,7 +413,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
   </div>
 </nav>
 
-<div class="main">
+<main class="main">
 
   <!-- ── HERO ── -->
   <div class="pg-hero">
@@ -420,33 +421,33 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
       <div class="pg-eyebrow">About</div>
       <h1 class="pg-h1">Kaitlyn Head —<br><em>Systems &amp; Experience Designer</em></h1>
       <p class="pg-intro">Five degrees across planning, psychology, English, HCI, and general studies — not breadth for its own sake, but a specific convergence.</p>
-      <p class="pg-intro" style="margin-top:14px">Each discipline added precision to the same core question: why do systems fail to communicate, and what does it take to fix that?</p>
-      <p class="pg-intro" style="margin-top:14px;margin-bottom:32px">The answer is always structural — and structure is what I design.</p>
+      <p class="pg-intro about-layout-1">Each discipline added precision to the same core question: why do systems fail to communicate, and what does it take to fix that?</p>
+      <p class="pg-intro about-layout-2">The answer is always structural — and structure is what I design.</p>
 
-      <div style="width:40px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:24px 0 18px"></div>
+      <div class="about-layout-3"></div>
 
-      <div style="background:rgba(184,150,90,.06);border:1px solid rgba(184,150,90,.18);padding:22px 26px;margin-bottom:28px">
-        <div style="font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:14px;font-weight:500">What I do in practice</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 32px">
-          <div style="font-size:12px;font-weight:300;color:var(--dim);padding-left:14px;position:relative;line-height:1.7">
-            <span style="position:absolute;left:0;color:var(--gold);font-size:10px">→</span>UX research — identify where users hesitate or misinterpret
+      <div class="about-layout-4">
+        <div class="about-layout-5">What I do in practice</div>
+        <div class="about-layout-6">
+          <div class="about-layout-7">
+            <span class="about-layout-8">→</span>UX research — identify where users hesitate or misinterpret
           </div>
-          <div style="font-size:12px;font-weight:300;color:var(--dim);padding-left:14px;position:relative;line-height:1.7">
-            <span style="position:absolute;left:0;color:var(--gold);font-size:10px">→</span>Product design — structure flows and decision paths
+          <div class="about-layout-9">
+            <span class="about-layout-10">→</span>Product design — structure flows and decision paths
           </div>
-          <div style="font-size:12px;font-weight:300;color:var(--dim);padding-left:14px;position:relative;line-height:1.7">
-            <span style="position:absolute;left:0;color:var(--gold);font-size:10px">→</span>UX writing — reduce cognitive load, clarify meaning
+          <div class="about-layout-11">
+            <span class="about-layout-12">→</span>UX writing — reduce cognitive load, clarify meaning
           </div>
-          <div style="font-size:12px;font-weight:300;color:var(--dim);padding-left:14px;position:relative;line-height:1.7">
-            <span style="position:absolute;left:0;color:var(--gold);font-size:10px">→</span>Systems design — align interaction, language, and behavior
+          <div class="about-layout-13">
+            <span class="about-layout-14">→</span>Systems design — align interaction, language, and behavior
           </div>
         </div>
       </div>
 
-      <p style="font-size:12px;font-weight:300;color:var(--dim);line-height:1.85;max-width:500px;margin-bottom:28px;font-style:italic;border-left:2px solid rgba(184,150,90,.3);padding-left:14px;">This work turns ambiguity into clear systems that users can move through with confidence.</p>
+      <p class="about-layout-15">This work turns ambiguity into clear systems that users can move through with confidence.</p>
 
-      <div style="margin-top:32px;margin-bottom:32px;opacity:.92">
-        <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;border:1px solid rgba(184,150,90,.15);padding:24px;background:rgba(184,150,90,.025);box-sizing:border-box">
+      <div class="about-layout-16">
+        <svg class="about-layout-17" viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#b8965a" stop-opacity="0.8"/>
@@ -532,14 +533,14 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
     <div class="sec-title">Education &amp; <em>Experience</em></div>
     <div class="sec-sub">Five degrees. Two continents. One throughline.</div>
 
-    <p class="r-p" style="max-width:520px;margin-bottom:40px">My background spans planning, psychology, language, and human-computer interaction — applied across public systems, education, and product design.</p>
+    <p class="r-p about-layout-18">My background spans planning, psychology, language, and human-computer interaction — applied across public systems, education, and product design.</p>
 
     <div class="two-col wide">
       <div>
         <div class="r-label">Education</div>
         <ul class="r-list">
-          <li>M.S. Human-Computer Interaction — SUNY Oswego <span style="color:var(--gold);opacity:.6;font-size:10px">(Expected 2026)</span></li>
-          <li>M.A. English — Arizona State University <span style="color:var(--gold);opacity:.6;font-size:10px">(2024)</span></li>
+          <li>M.S. Human-Computer Interaction — SUNY Oswego <span class="about-layout-19">(Expected 2026)</span></li>
+          <li>M.A. English — Arizona State University <span class="about-layout-20">(2024)</span></li>
           <li>B.S. Urban &amp; Regional Planning — Arizona State University</li>
           <li>A.A. Arts &amp; Sciences — Macomb Community College</li>
         </ul>
@@ -557,8 +558,8 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
   </div>
 
   <!-- ── ATMOSPHERIC DIVIDER PHOTO ── -->
-  <div style="margin:64px 0;opacity:.65;overflow:hidden">
-    <img src="workspace.jpg" alt="" aria-hidden="true" onerror="this.parentElement.style.display='none'" style="width:100%;max-width:900px;display:block;margin:auto;object-fit:cover;height:260px;filter:grayscale(30%) contrast(1.05)">
+  <div class="about-layout-21">
+    <img class="about-layout-22" src="workspace.jpg" alt="" aria-hidden="true" onerror="this.parentElement.style.display='none'">
   </div>
 
   <!-- ── 02 METHODOLOGY ── -->
@@ -567,7 +568,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
     <div class="sec-title">How the work gets done</div>
     <div class="sec-sub">A set of commitments that constrain every project from the first question to the final build</div>
 
-    <div style="width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:32px 0 24px"></div>
+    <div class="about-layout-23"></div>
     <div class="philosophy-grid">
       <div class="phil-item">
         <div>
@@ -578,7 +579,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         <div class="phil-body">
           No layout decision is made before the audience is defined — specifically: who arrives, with what internal state, and what question they need answered before they can act. Personas, interviews, and competitive analysis are not deliverables. They are the material that design is cut from.<br><br>
           The corollary: if a design decision cannot be traced to a research finding or a defined user need, it is decoration. Decoration is removed.<br><br>
-          <em style="color:var(--cream);font-style:normal;font-size:11px;letter-spacing:.04em">Result: designs that are structurally grounded from the first decision — reducing revision cycles and stakeholder misalignment.</em>
+          <em class="about-layout-24">Result: designs that are structurally grounded from the first decision — reducing revision cycles and stakeholder misalignment.</em>
         </div>
       </div>
       <div class="phil-item">
@@ -590,7 +591,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         <div class="phil-body">
           Every page exists because something requires it. Every navigation label exists because a user has a question that label answers. Every filter exists because content volume demands it. These are structural decisions — and structural decisions are always arguable.<br><br>
           The question I apply to every element: what would break if this wasn't here? If the answer is nothing, it's removed.<br><br>
-          <em style="color:var(--cream);font-style:normal;font-size:11px;letter-spacing:.04em">Result: leaner information architectures where every element earns its place — improving user orientation and reducing bounce.</em>
+          <em class="about-layout-25">Result: leaner information architectures where every element earns its place — improving user orientation and reducing bounce.</em>
         </div>
       </div>
       <div class="phil-item">
@@ -602,7 +603,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         <div class="phil-body">
           The words chosen for a navigation label determine what kind of page is required. "How It Works" demands an explanatory sequence. "Experiences" demands a filterable list. Copy written before design produces structure. Copy added after produces decoration.<br><br>
           This is the discipline from a background in English: language is structural. It shapes what can be built, not just what appears on the surface.<br><br>
-          <em style="color:var(--cream);font-style:normal;font-size:11px;letter-spacing:.04em">Result: content that does structural work — reducing the need for tooltips, modals, and onboarding overlays.</em>
+          <em class="about-layout-26">Result: content that does structural work — reducing the need for tooltips, modals, and onboarding overlays.</em>
         </div>
       </div>
       <div class="phil-item">
@@ -614,7 +615,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         <div class="phil-body">
           When content is dense but unstructured, the burden of interpretation shifts to the user. Most users don't perform this work. The result is abandonment, misinterpretation, or incomplete understanding — not because the content is bad, but because the structure can't support it.<br><br>
           Design is the act of taking that burden away. Every card system, every staged interaction, every color code that replaces a label — these are tools for reducing the cognitive work required to understand something.<br><br>
-          <em style="color:var(--cream);font-style:normal;font-size:11px;letter-spacing:.04em">Result: interfaces where users move forward with confidence rather than hesitating at decision points.</em>
+          <em class="about-layout-27">Result: interfaces where users move forward with confidence rather than hesitating at decision points.</em>
         </div>
       </div>
       <div class="phil-item">
@@ -625,7 +626,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         </div>
         <div class="phil-body">
           Accessibility decisions made at the end of a project are workarounds. Accessibility decisions made at the structural level — contrast ratios in the color system, semantic HTML in the component spec, keyboard navigation in the IA — are design. A usable interface and an accessible one are the same thing.<br><br>
-          <em style="color:var(--cream);font-style:normal;font-size:11px;letter-spacing:.04em">Result: products that comply with WCAG from the first component, not as a retrofit — saving time and expanding reach.</em>
+          <em class="about-layout-28">Result: products that comply with WCAG from the first component, not as a retrofit — saving time and expanding reach.</em>
         </div>
       </div>
       <div class="phil-item">
@@ -637,7 +638,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         <div class="phil-body">
           A design system that presents outcomes without reasoning can be replicated, but not extended. When a designer can only copy a decision — not understand why it was made — they can't adapt it when conditions change.<br><br>
           Every annotated style guide, every documented decision in this portfolio is built on this principle: the artifact should transfer the reasoning, not just the result.<br><br>
-          <em style="color:var(--cream);font-style:normal;font-size:11px;letter-spacing:.04em">Result: teams that can extend the system without the original designer in the room.</em>
+          <em class="about-layout-29">Result: teams that can extend the system without the original designer in the room.</em>
         </div>
       </div>
     </div>
@@ -695,7 +696,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
             <span class="tg-item">Screen readers</span>
           </div>
         </div>
-        <div class="tool-group" style="grid-column:span 2">
+        <div class="tool-group about-layout-30">
           <div class="tg-label">Office &amp; Documentation</div>
           <div class="tg-items">
             <span class="tg-item primary">Microsoft Word</span>
@@ -723,18 +724,18 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
         <div class="r-pull"><p>The single most transferable skill: the ability to trace a design decision back to a user need, and to make that trace visible to stakeholders who weren't in the research sessions.</p></div>
       </div>
       <div class="skills-list">
-        <div class="skill-row"><span class="sk-name">UX Research &amp; Synthesis</span><div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div><span class="sk-label">Advanced</span></div>
-        <div class="skill-row"><span class="sk-name">Content Strategy &amp; Writing</span><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div><span class="sk-label">Advanced</span></div>
-        <div class="skill-row"><span class="sk-name">Information Architecture</span><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div><span class="sk-label">Advanced</span></div>
-        <div class="skill-row"><span class="sk-name">HTML &amp; CSS (from scratch)</span><div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div><span class="sk-label">Advanced</span></div>
-        <div class="skill-row"><span class="sk-name">Product Design (Figma)</span><div class="sk-bar"><div class="sk-fill" style="width:82%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">Accessibility (WCAG)</span><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">Brand System Design</span><div class="sk-bar"><div class="sk-fill" style="width:76%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">Interaction Design</span><div class="sk-bar"><div class="sk-fill" style="width:72%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">Heuristic Evaluation</span><div class="sk-bar"><div class="sk-fill" style="width:82%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">Systems Design (IoT B2B)</span><div class="sk-bar"><div class="sk-fill" style="width:78%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">User Interviews</span><div class="sk-bar"><div class="sk-fill" style="width:84%"></div></div><span class="sk-label">Proficient</span></div>
-        <div class="skill-row"><span class="sk-name">Stakeholder Communication</span><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">UX Research &amp; Synthesis</span><div class="sk-bar"><div class="sk-fill about-layout-31"></div></div><span class="sk-label">Advanced</span></div>
+        <div class="skill-row"><span class="sk-name">Content Strategy &amp; Writing</span><div class="sk-bar"><div class="sk-fill about-layout-32"></div></div><span class="sk-label">Advanced</span></div>
+        <div class="skill-row"><span class="sk-name">Information Architecture</span><div class="sk-bar"><div class="sk-fill about-layout-33"></div></div><span class="sk-label">Advanced</span></div>
+        <div class="skill-row"><span class="sk-name">HTML &amp; CSS (from scratch)</span><div class="sk-bar"><div class="sk-fill about-layout-34"></div></div><span class="sk-label">Advanced</span></div>
+        <div class="skill-row"><span class="sk-name">Product Design (Figma)</span><div class="sk-bar"><div class="sk-fill about-layout-35"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">Accessibility (WCAG)</span><div class="sk-bar"><div class="sk-fill about-layout-36"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">Brand System Design</span><div class="sk-bar"><div class="sk-fill about-layout-37"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">Interaction Design</span><div class="sk-bar"><div class="sk-fill about-layout-38"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">Heuristic Evaluation</span><div class="sk-bar"><div class="sk-fill about-layout-39"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">Systems Design (IoT B2B)</span><div class="sk-bar"><div class="sk-fill about-layout-40"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">User Interviews</span><div class="sk-bar"><div class="sk-fill about-layout-41"></div></div><span class="sk-label">Proficient</span></div>
+        <div class="skill-row"><span class="sk-name">Stakeholder Communication</span><div class="sk-bar"><div class="sk-fill about-layout-42"></div></div><span class="sk-label">Proficient</span></div>
       </div>
     </div>
   </div>
@@ -791,37 +792,38 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
       <div class="interest-item">
         <div class="int-eyebrow">Problem Type</div>
         <div class="int-title">Novel concepts that resist conventional navigation</div>
-        <div class="int-body">Products that don't fit an existing category face a specific structural challenge: users can't rely on prior knowledge to navigate them. The system has to explain itself. This requires fundamentally different architecture — and it's the problem I find most interesting.<br><br><em style="color:var(--dim);font-style:normal;font-size:11px">→ Enables decision-making where familiar patterns don't apply.</em></div>
+        <div class="int-body">Products that don't fit an existing category face a specific structural challenge: users can't rely on prior knowledge to navigate them. The system has to explain itself. This requires fundamentally different architecture — and it's the problem I find most interesting.<br><br><em class="about-layout-43">→ Enables decision-making where familiar patterns don't apply.</em></div>
       </div>
       <div class="interest-item">
         <div class="int-eyebrow">Problem Type</div>
         <div class="int-title">Systems where multiple users have different primary questions</div>
-        <div class="int-body">Most real products serve more than one audience. When those audiences have different goals, vocabularies, and decision sequences, a single navigation model fails all of them. The challenge is building structure that accommodates each without making the complexity visible to any.<br><br><em style="color:var(--dim);font-style:normal;font-size:11px">→ Reduces friction for every user type without multiplying complexity.</em></div>
+        <div class="int-body">Most real products serve more than one audience. When those audiences have different goals, vocabularies, and decision sequences, a single navigation model fails all of them. The challenge is building structure that accommodates each without making the complexity visible to any.<br><br><em class="about-layout-44">→ Reduces friction for every user type without multiplying complexity.</em></div>
       </div>
       <div class="interest-item">
         <div class="int-eyebrow">Problem Type</div>
         <div class="int-title">Operational interfaces under time pressure</div>
-        <div class="int-body">B2B tools used by people who can't disengage — logistics coordinators, service technicians, support teams — have a different tolerance for ambiguity than consumer products. A confusing interface is measured in minutes and errors, not bounce rates.<br><br><em style="color:var(--dim);font-style:normal;font-size:11px">→ Clarity has direct operational consequences — and measurable ones.</em></div>
+        <div class="int-body">B2B tools used by people who can't disengage — logistics coordinators, service technicians, support teams — have a different tolerance for ambiguity than consumer products. A confusing interface is measured in minutes and errors, not bounce rates.<br><br><em class="about-layout-45">→ Clarity has direct operational consequences — and measurable ones.</em></div>
       </div>
       <div class="interest-item">
         <div class="int-eyebrow">Problem Type</div>
         <div class="int-title">Accessibility as a design constraint, not a retrofit</div>
-        <div class="int-body">Projects where accessibility is in the brief from day one produce structurally better products for everyone. I'm interested in teams that treat WCAG compliance as a baseline rather than a ceiling — and in problems where the accessibility constraint reveals something useful about the IA.<br><br><em style="color:var(--dim);font-style:normal;font-size:11px">→ Improved clarity for all users, not just those with disclosed disabilities.</em></div>
+        <div class="int-body">Projects where accessibility is in the brief from day one produce structurally better products for everyone. I'm interested in teams that treat WCAG compliance as a baseline rather than a ceiling — and in problems where the accessibility constraint reveals something useful about the IA.<br><br><em class="about-layout-46">→ Improved clarity for all users, not just those with disclosed disabilities.</em></div>
       </div>
       <div class="interest-item">
         <div class="int-eyebrow">Domain Interest</div>
         <div class="int-title">Health systems and wellness environments</div>
-        <div class="int-body">Interfaces in health contexts carry unusually high stakes for language, structure, and trust. The wrong label causes the wrong action. The wrong hierarchy buries critical information. The right design reduces cognitive load at the exact moment when cognitive resources are already stretched.<br><br><em style="color:var(--dim);font-style:normal;font-size:11px">→ Improved decision-making for both clinicians and patients under pressure.</em></div>
+        <div class="int-body">Interfaces in health contexts carry unusually high stakes for language, structure, and trust. The wrong label causes the wrong action. The wrong hierarchy buries critical information. The right design reduces cognitive load at the exact moment when cognitive resources are already stretched.<br><br><em class="about-layout-47">→ Improved decision-making for both clinicians and patients under pressure.</em></div>
       </div>
       <div class="interest-item">
         <div class="int-eyebrow">Domain Interest</div>
         <div class="int-title">Experience-based and adaptive environments</div>
-        <div class="int-body">Digital environments that adapt to user state — mood, intent, context — rather than routing users through a fixed hierarchy. The challenge: translating an internal, often pre-verbal condition into a structured decision path. This is the exact problem Botanic Elixir was built to explore.<br><br><em style="color:var(--dim);font-style:normal;font-size:11px">→ Reduced friction at the entry point — users move forward without having to name what they need first.</em></div>
+        <div class="int-body">Digital environments that adapt to user state — mood, intent, context — rather than routing users through a fixed hierarchy. The challenge: translating an internal, often pre-verbal condition into a structured decision path. This is the exact problem Botanic Elixir was built to explore.<br><br><em class="about-layout-48">→ Reduced friction at the entry point — users move forward without having to name what they need first.</em></div>
       </div>
     </div>
   </div>
 
-</div>
+<p class="portfolio-credit"><a href="image-credits.html">Image credits and source information</a></p>
+</main>
 
 <script>
 // Sidebar flyouts
