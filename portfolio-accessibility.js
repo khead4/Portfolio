@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   function init(){
-    const main=document.querySelector('main, [role="main"], .main, .resume, .botanic-main');
+    const main=document.querySelector('main, [role="main"], .main, .resume, .botanic-main, #portfolio-preview-main');
     if(main){
       if(main.tagName!=='MAIN')main.setAttribute('role','main');
       if(!main.id)main.id='main-content';
@@ -10,7 +10,8 @@
       let skip=document.querySelector('.portfolio-skip');
       if(!skip){skip=document.createElement('a');skip.className='portfolio-skip';skip.textContent='Skip to main content';document.body.prepend(skip);}
       skip.href='#'+main.id;
-      skip.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();main.focus({preventScroll:true});main.scrollIntoView({block:'start',behavior:'instant'});},true);
+      skip.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();skip.click();}},true);
+      skip.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();main.focus({preventScroll:true});main.scrollIntoView({block:'start',behavior:'instant'});main.focus({preventScroll:true});requestAnimationFrame(()=>main.focus({preventScroll:true}));},true);
     }
     const labels=['Portfolio','Projects','Disciplines','About'];
     const nav=document.querySelector('.sidenav');
@@ -71,9 +72,9 @@
     if(!dialogs.length)return;
     const stack=[], saved=new Map(), openers=new WeakMap();
     let recentTrigger=null;
-    const selector='a[href],button,input,select,textarea,summary,iframe,[tabindex],[contenteditable="true"]';
+    const selector='a[href],button,input,select,textarea,summary,[tabindex],[contenteditable="true"]';
     const visible=e=>!e.disabled&&!e.closest('[inert],[hidden]')&&e.getClientRects().length>0&&getComputedStyle(e).visibility==='visible';
-    const tabbable=d=>Array.from(d.querySelectorAll(selector)).filter(e=>e.tabIndex>=0&&visible(e));
+    const tabbable=d=>Array.from(d.querySelectorAll(selector)).filter(e=>e.tagName!=='IFRAME'&&e.tabIndex>=0&&visible(e));
     const top=()=>stack[stack.length-1];
     function restoreBackground(){
       saved.forEach((old,e)=>{e.inert=old;});saved.clear();
@@ -133,6 +134,14 @@
       const heading=d.querySelector('.modal-title,#lightboxTitle');
       if(heading){if(!heading.id)heading.id=d.id+'-accessible-title';d.setAttribute('aria-labelledby',heading.id);}
       else d.setAttribute('aria-label','Project details');
+      d.querySelectorAll('iframe').forEach(frame=>{
+        if(!frame.title)frame.title='Embedded project preview';
+        // Keep keyboard navigation in the parent dialog; provide an explicit external link instead.
+        frame.tabIndex=-1;
+        if(frame.src&&/^https?:/.test(frame.src)){
+          const link=document.createElement('a');link.href=frame.src;link.target='_blank';link.rel='noopener noreferrer';link.className='portfolio-embedded-link';link.textContent='Open embedded preview in a new tab';frame.before(link);
+        }
+      });
       d.querySelectorAll('.modal-close').forEach(b=>{b.setAttribute('aria-label','Close dialog');b.type='button';});
       d.querySelectorAll('button[title="Expand"]').forEach(b=>b.setAttribute('aria-label','Toggle expanded dialog'));
       new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['class']});
