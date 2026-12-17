@@ -1,0 +1,75 @@
+/* Shared portfolio stylesheet: base rules, inherited styles and component overrides. */
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans, 'Jost', sans-serif); color: var(--cream, #f0ece4); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold2, #d4b078); outline-offset: 4px; }
+figure { margin: 0; }
+figure img { display: block; max-width: 100%; height: auto; }
+.portfolio-evidence { margin-top: 48px; }
+.portfolio-evidence h3, .portfolio-resources h2 { font: 400 clamp(22px, 3vw, 32px)/1.2 var(--serif, Georgia, serif); color: var(--cream, #f0ece4); margin-bottom: 20px; }
+.evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.evidence-grid figure { background: var(--card, #0d0d10); border: 1px solid var(--border2, #55432b); border-radius: 4px; overflow: hidden; }
+.evidence-grid figure img { width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #111; }
+.evidence-grid figcaption { padding: 14px 16px; line-height: 1.55; font-size: 13px; color: var(--dim, #bdb4a8); }
+.evidence-grid figcaption strong { display: block; color: var(--cream, #f0ece4); margin-bottom: 5px; }
+.evidence-grid figcaption a, .portfolio-resources a, .portfolio-credit a { color: var(--gold2, #d4b078); text-decoration: underline; text-underline-offset: 3px; }
+.evidence-grid figcaption a:hover, .portfolio-resources a:hover, .portfolio-credit a:hover { color: var(--cream, #f0ece4); }
+.portfolio-resources { padding: 48px 0; }
+.portfolio-resources ul { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; padding: 0; }
+.portfolio-resources li { font-size: 14px; }
+.portfolio-disclosure { margin-top: 25px; padding: 16px 18px; border: 1px solid var(--border2, #55432b); line-height: 1.65; color: var(--dim, #bdb4a8); }
+.portfolio-disclosure summary { color: var(--gold2, #d4b078); cursor: pointer; font-weight: 500; }
+.portfolio-disclosure[open] p { margin-top: 10px; }
+.portfolio-credit { font-size: 12px; line-height: 1.6; margin: 12px 0; color: var(--dim, #bdb4a8); }
+.portfolio-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media(max-width: 760px) { .evidence-grid { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Static component-specific layout declarations, moved out of HTML attributes. */
+html body .index-layout-1 { top:13%;right:10%;animation-duration:22s;animation-delay:-5s;opacity:.09; }
+html body .index-layout-2 { top:33%;right:5%;animation-duration:30s;animation-delay:-14s;opacity:.06; }
+html body .index-layout-3 { bottom:25%;right:22%;animation-duration:18s;animation-delay:-8s;opacity:.07; }
+html body .index-layout-4 { top:20%;left:11%;animation-duration:26s;animation-delay:-3s;opacity:.05; }
+html body .index-layout-5 { background:linear-gradient(155deg,#060e09 0%,#030e07 100%); }
+html body .index-layout-6 { background:linear-gradient(160deg,#080610 0%,#040309 100%); }
+html body .index-layout-7 { background:linear-gradient(155deg,#060810 0%,#030509 100%); }
+html body .index-layout-8 { margin-bottom:14px; }
+html body .index-layout-9 { margin-bottom:14px; }
+html body .research-layout-1 { font-style:italic;color:var(--gold2); }
+html body .research-layout-2 { font-style:italic;color:var(--gold2); }
+html body .research-layout-3 { font-style:italic;color:var(--gold2); }
+html body .research-layout-4 { display:flex;gap:14px;flex-wrap:wrap;justify-content:center; }
+html body .writing-layout-1 { font-style:italic;color:var(--gold2); }
+html body .writing-layout-2 { font-style:italic;color:var(--gold2); }
+html body .writing-layout-3 { font-style:italic;color:var(--gold2); }
+html body .writing-layout-4 { display:flex;gap:14px;flex-wrap:wrap;justify-content:center; }
+html body .design-layout-1 { font-style:italic;color:var(--gold2); }
+html body .design-layout-2 { font-style:italic;color:var(--gold2); }
+html body .design-layout-3 { font-style:italic;color:var(--gold2); }
+html body .design-layout-4 { font-style:italic;color:var(--gold2); }
+html body .design-layout-5 { display:flex;gap:14px;flex-wrap:wrap;justify-content:center; }
+html body .strategy-layout-1 { font-style:italic;color:var(--gold2); }
+html body .strategy-layout-2 { font-style:italic;color:var(--gold2); }
+html body .strategy-layout-3 { font-style:italic;color:var(--gold2); }
+html body .strategy-layout-4 { font-style:italic;color:var(--gold2); }
+html body .strategy-layout-5 { display:flex;gap:14px;flex-wrap:wrap;justify-content:center; }
+html body .portfolio-project-layout-1 { --accent:var(--gold); }
+html body .portfolio-project-layout-2 { --accent:var(--green); }
+html body .portfolio-project-layout-3 { --accent:var(--blue); }
+html body .portfolio-project-layout-4 { --accent:var(--plum); }
+html body .portfolio-project-layout-5 { --accent:var(--copper); }
+html body .portfolio-project-layout-6 { --accent:var(--gold); }
+html body .portfolio-project-layout-7 { --accent:var(--blue); }
+html body .portfolio-project-layout-8 { --accent:var(--copper); }
+html body .portfolio-project-layout-9 { --accent:var(--plum); }
+html body .portfolio-project-layout-10 { --accent:var(--gold); }
+html body .portfolio-project-layout-11 { --accent:var(--blue); }
+html body .portfolio-project-layout-12 { --accent:var(--copper); }
+html body .portfolio-project-layout-13 { --accent:var(--plum); }
+html body .portfolio-project-layout-14 { --accent:var(--green); }
+html body .portfolio-project-layout-15 { --accent:var(--blue); }
+html body .portfolio-project-layout-16 { --accent:var(--plum); }
+html body .portfolio-project-layout-17 { --accent:var(--gold); }
+html body .portfolio-project-layout-18 { --accent:var(--gold); }
+html body .approach-layout-1 { margin-bottom:14px; }
+html body .approach-layout-2 { margin-bottom:14px; }
