@@ -793,5 +793,6 @@ document.addEventListener('click', function() {
 </script>
 <script>
 (function(){const form=document.getElementById('project-filter'),input=document.getElementById('project-search'),status=document.getElementById('project-filter-status');if(!form)return;const rows=[...document.querySelectorAll('.directory-panel tbody tr')];function update(){const q=input.value.trim().toLowerCase();let n=0;rows.forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(q);if(!row.hidden)n++;});status.textContent=n+' project'+(n===1?'':'s')+(n===0?' — try another search':'');}form.addEventListener('submit',e=>{e.preventDefault();update();});input.addEventListener('input',update);form.addEventListener('reset',()=>setTimeout(update,0));update();})();
-</script></body>
+</script><script src="portfolio-accessibility.js" defer></script>
+</body>
 </html>
