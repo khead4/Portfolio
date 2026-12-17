@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   browser-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Install pinned browser test dependencies
@@ -36,6 +36,34 @@ jobs:
                 await page.addScriptTag({path:axePath});
                 const scan=async()=>page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,examples:v.nodes.slice(0,3).map(n=>({target:n.target,summary:n.failureSummary}))})),manualReview:r.incomplete.map(v=>({id:v.id,count:v.nodes.length}))};});
                 result.desktop=await scan();
+                if(path==='All_Projects.html'){
+                  const tests=[];
+                  const triggers=await page.locator('a[onclick*="openModal"]').all();
+                  for(const trigger of triggers){
+                    if(!await trigger.isVisible())continue;
+                    const handler=await trigger.getAttribute('onclick');
+                    await trigger.focus();
+                    await page.keyboard.press('Enter');
+                    const dialog=page.locator('.modal.active').last();
+                    const opened=await dialog.count()>0;
+                    const test={handler,opened};
+                    if(opened){
+                      test.name=await dialog.getAttribute('aria-labelledby');
+                      test.focusInside=await dialog.evaluate(d=>d.contains(document.activeElement));
+                      for(let i=0;i<12;i++)await page.keyboard.press('Tab');
+                      test.tabContained=await dialog.evaluate(d=>d.contains(document.activeElement));
+                      for(let i=0;i<12;i++)await page.keyboard.press('Shift+Tab');
+                      test.shiftTabContained=await dialog.evaluate(d=>d.contains(document.activeElement));
+                      await page.keyboard.press('Escape');
+                      test.closed=await page.locator('.modal.active').count()===0;
+                      test.restored=await trigger.evaluate(e=>document.activeElement===e);
+                      if(!test.closed)await page.evaluate(()=>document.querySelectorAll('.modal.active').forEach(d=>window.closeModal(d.id)));
+                    }
+                    tests.push(test);
+                  }
+                  result.modalTests=tests;
+                  if(tests.some(t=>!t.opened||!t.name||!t.focusInside||!t.tabContained||!t.shiftTabContained||!t.closed||!t.restored))failures++;
+                }
                 const geometry=()=>page.evaluate(()=>({viewport:innerWidth,rootWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,overflow:[...document.querySelectorAll('main *, .main *, .resume *')].filter(e=>{if(e.closest('svg,canvas,[hidden],[inert]'))return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility==='visible'&&s.display!=='none'&&r.width>0&&r.right>innerWidth+2&&r.left>=0&&!e.closest('table');}).slice(0,8).map(e=>({tag:e.tagName,cls:String(e.className).slice(0,120)}))}));
                 await page.keyboard.press('Tab');
                 result.firstFocus=await page.evaluate(()=>({tag:document.activeElement.tagName,text:document.activeElement.textContent.trim().slice(0,90),cls:document.activeElement.className}));
