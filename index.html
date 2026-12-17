@@ -9,9 +9,9 @@
   <style>
     :root{
       --bg:#000000;
-      --gold:#b8965a;--gold2:#d4b078;
-      --cream:rgba(240,236,228,.92);--dim:rgba(240,236,228,.52);
-      --muted:rgba(240,236,228,.26);
+      --gold:#d4b078;--gold2:#d4b078;
+      --cream:#fffaf2;--dim:#f0ece4;
+      --muted:#e2dbcf;
       --border:rgba(240,236,228,.07);--border2:rgba(184,150,90,.18);
       --card:rgba(8,8,11,.68);--card2:rgba(8,8,11,.50);
       --serif:'Playfair Display',Georgia,serif;
@@ -39,9 +39,9 @@
     .sn-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:var(--muted);font-size:14px;transition:all .3s;border:1px solid transparent;background:transparent;cursor:none;padding:0;font-family:inherit}
     .sn-btn:hover,.sn-btn.open,.sn-btn.act{background:rgba(184,150,90,.07);color:var(--gold);border-color:rgba(184,150,90,.15)}
     .sn-flyout{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-6px);background:rgba(5,5,7,.96);border:1px solid var(--border2);border-radius:6px;padding:6px 0;min-width:160px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;z-index:300}
-    .sn-flyout::before{content:'';position:absolute;right:100%;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:var(--border2)}
+    .sn-flyout::before{content:'';position:absolute;right:100%;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:var(--gold)}
     .sn-btn.open + .sn-flyout{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
-    .sn-flyout-label{display:block;font-family:var(--sans);font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.5;padding:4px 16px 6px}
+    .sn-flyout-label{display:block;font-family:var(--sans);font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:1;padding:4px 16px 6px}
     .sn-flyout a{display:block;font-family:var(--sans);font-size:10px;font-weight:300;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);padding:6px 16px;transition:color .18s,background .18s;text-decoration:none}
     .sn-flyout a:hover{color:var(--cream);background:rgba(184,150,90,.07)}
     .sn-rule{width:1px;height:32px;background:linear-gradient(to bottom,transparent,rgba(184,150,90,.3),transparent);margin-top:auto}
@@ -63,7 +63,7 @@
     .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end;width:100%;position:relative;z-index:2}
     .geo{position:absolute;pointer-events:none;animation:gf linear infinite;z-index:1}
     @keyframes gf{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
-    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.72;margin-bottom:22px;font-weight:300}
+    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:1;margin-bottom:22px;font-weight:300}
     h1.hero-title{font-family:var(--serif);font-size:clamp(52px,8vw,96px);font-weight:400;line-height:.94;letter-spacing:-.02em;max-width:760px;opacity:0;animation:fadeUp 1s .4s forwards;transition:letter-spacing .4s}
     h1.hero-title:hover{letter-spacing:-.01em}
     h1.hero-title em{font-style:italic;color:var(--gold2);transition:color .3s}
@@ -79,7 +79,7 @@
     /* SIGNAL CARD — glass */
     .signal-card{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border2);padding:28px;display:flex;flex-direction:column;gap:22px;opacity:0;animation:fadeUp .8s .98s forwards;transition:border-color .3s,box-shadow .3s}
     .signal-card:hover{border-color:rgba(184,150,90,.35);box-shadow:0 24px 64px rgba(0,0,0,.4),0 0 0 1px rgba(184,150,90,.08)}
-    .signal-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.72;font-weight:300}
+    .signal-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:1;font-weight:300}
     .signal-quote{font-family:var(--serif);font-size:24px;line-height:1.4;transition:color .3s}
     .signal-card:hover .signal-quote{color:var(--gold2)}
     .signal-text{font-size:14px;color:var(--dim);line-height:1.85;font-weight:300;transition:color .3s}
@@ -111,7 +111,7 @@
     .pc-body{padding:24px 26px 30px;display:flex;flex-direction:column;flex:1}
     .project-num{font-family:var(--serif);font-size:40px;color:rgba(184,150,90,.14);line-height:1;margin-bottom:10px;transition:color .3s}
     .project:hover .project-num{color:rgba(184,150,90,.3)}
-    .project-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:7px;font-weight:300}
+    .project-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:1;margin-bottom:7px;font-weight:300}
     .project h3{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.15;margin-bottom:7px;transition:color .3s}
     .project:hover h3{color:var(--gold2)}
     .project-sub{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-weight:300;transition:color .3s}
@@ -137,7 +137,7 @@
     /* OUTCOME LINES */
     .project-outcomes{margin:14px 0 16px;display:flex;flex-direction:column;gap:7px}
     .project-outcome{font-size:12px;font-weight:300;color:var(--dim);letter-spacing:.04em;padding-left:16px;position:relative;line-height:1.6;transition:color .25s}
-    .project-outcome::before{content:'→';position:absolute;left:0;color:var(--gold);opacity:.55;font-size:10px;top:1px}
+    .project-outcome::before{content:'→';position:absolute;left:0;color:var(--gold);opacity:1;font-size:10px;top:1px}
     .project:hover .project-outcome{color:var(--cream)}
     .project:hover .project-outcome::before{opacity:1}
 
@@ -161,7 +161,7 @@
     .fw-step:hover .fw-num{color:rgba(184,150,90,.4)}
     .fw-title{font-family:var(--serif);font-size:17px;font-weight:400;margin-bottom:3px;transition:color .3s}
     .fw-step:hover .fw-title{color:var(--gold2)}
-    .fw-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.65;margin-bottom:10px;font-weight:300;transition:opacity .3s}
+    .fw-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:1;margin-bottom:10px;font-weight:300;transition:opacity .3s}
     .fw-step:hover .fw-sub{opacity:1}
     .fw-desc{font-size:12px;color:var(--dim);line-height:1.75;font-weight:300;transition:color .3s}
     .fw-step:hover .fw-desc{color:var(--cream)}
@@ -177,7 +177,7 @@
     .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
     .proof{padding:16px 0;border-top:1px solid var(--border);transition:padding-left .25s,border-color .25s}
     .proof:hover{padding-left:8px;border-top-color:rgba(184,150,90,.3)}
-    .proof .small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.68;margin-bottom:8px;font-weight:300;transition:opacity .25s}
+    .proof .small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:1;margin-bottom:8px;font-weight:300;transition:opacity .25s}
     .proof:hover .small{opacity:1}
     .proof strong{display:block;font-size:15px;color:var(--cream);font-weight:400;margin-bottom:6px;transition:color .25s}
     .proof:hover strong{color:var(--gold2)}
@@ -188,7 +188,7 @@
     .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
     .about-card{background:var(--card2);backdrop-filter:blur(12px);border:1px solid var(--border);padding:30px;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
     .about-card:hover{background:var(--card);border-color:rgba(184,150,90,.28);transform:translateY(-3px) scale(1.008);box-shadow:0 20px 56px rgba(0,0,0,.4)}
-    .about-card .small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:10px;font-weight:300;transition:opacity .3s}
+    .about-card .small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:1;margin-bottom:10px;font-weight:300;transition:opacity .3s}
     .about-card:hover .small{opacity:1}
     .about-card h3{font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.2;margin-bottom:12px;transition:color .3s}
     .about-card:hover h3{color:var(--gold2)}
