@@ -705,7 +705,7 @@ button{font-family:inherit}
   background:linear-gradient(180deg,rgba(13,13,18,.9),rgba(2,2,4,.94));
   padding:24px;
   display:grid;
-  grid-template-columns:140px 1fr;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);
   gap:22px;
   min-height:168px;
 }
@@ -715,9 +715,14 @@ button{font-family:inherit}
   font-weight:400;
   line-height:1.1;
 }
+.discipline-row > div,.discipline-row > p{min-width:0;}
 .discipline-row .tag{
-  display:inline-flex;
-  width:max-content;
+  display:inline-block;
+  box-sizing:border-box;
+  width:fit-content;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
   margin-top:14px;
   padding:5px 8px;
   border:1px solid rgba(184,150,90,.18);
@@ -726,7 +731,7 @@ button{font-family:inherit}
   text-transform:uppercase;
   color:var(--accent,var(--gold));
 }
-.discipline-row p{font-size:12px;line-height:1.85;color:var(--dim)}
+.discipline-row p{font-size:12px;line-height:1.85;color:var(--dim);overflow-wrap:break-word}
 
 .evidence-carousel{
   --doc-stage-height:clamp(680px,78vh,860px);
